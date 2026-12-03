@@ -1,0 +1,680 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================
+    // GLOBAL HARDENED PRIMITIVES
+    // =========================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn();
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'byyybobby3@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Admin'
+      );
+    }
+
+    function hasRole(roles) {
+      return isAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in roles
+      );
+    }
+
+    function isValidCampus(c) {
+      return c is string && c.size() <= 32 && c in ['Talisay', 'Fortune Towne', 'Binalbagan', 'Alijis'];
+    }
+
+    function isValidRole(r) {
+      return r is string && r.size() <= 40 && r in [
+        'Admin',
+        'Property/Supply officer',
+        'Department head',
+        'Department staff',
+        'Technician'
+      ];
+    }
+
+    function isOptString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isOptNumber(data, field) {
+      return !(field in data) || data[field] is number;
+    }
+
+    // =========================================================
+    // VALIDATION BLUEPRINTS (Pillar 2: Anti-Update-Gap)
+    // =========================================================
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'orgId', 'name', 'email', 'role', 'campus', 'department', 'avatarText', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'orgId', 'name', 'email', 'role', 'campus', 'department', 'avatarText', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.orgId == 'CHMSU' &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        isValidRole(data.role) &&
+        isValidCampus(data.campus) &&
+        data.department is string && data.department.size() >= 1 && data.department.size() <= 120 &&
+        data.avatarText is string && data.avatarText.size() >= 1 && data.avatarText.size() <= 4 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidItSpecs(specs) {
+      return specs is map &&
+        specs.keys().hasOnly(['processor', 'ram', 'storage', 'os', 'macAddress', 'network', 'installedSoftware']) &&
+        isOptString(specs, 'processor', 120) &&
+        isOptString(specs, 'ram', 80) &&
+        isOptString(specs, 'storage', 80) &&
+        isOptString(specs, 'os', 80) &&
+        isOptString(specs, 'macAddress', 40) &&
+        isOptString(specs, 'network', 80) &&
+        (!('installedSoftware' in specs) || (
+          specs.installedSoftware is list &&
+          specs.installedSoftware.size() <= 20 &&
+          (specs.installedSoftware.size() == 0 || specs.installedSoftware[0] is string)
+        ));
+    }
+
+    function isValidAsset(data) {
+      return data.keys().hasAll([
+          'id', 'orgId', 'assetNo', 'name', 'category', 'campus', 'building', 'room',
+          'department', 'custodian', 'status', 'cost', 'acquisitionDate', 'inServiceDate',
+          'usefulLifeYears', 'serialNo', 'isIT', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'orgId', 'assetNo', 'name', 'category', 'campus', 'building', 'room',
+          'department', 'custodian', 'status', 'cost', 'acquisitionDate', 'inServiceDate',
+          'usefulLifeYears', 'serialNo', 'isIT', 'formType', 'qrCodeValue', 'qrGeneratedAt',
+          'qrTagPrinted', 'repairsCount', 'hasDuplicateSerial', 'reportedLostOrDamaged',
+          'isRetired', 'itSpecs', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.orgId == 'CHMSU' &&
+        data.assetNo is string && data.assetNo.size() >= 1 && data.assetNo.size() <= 48 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 200 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 64 &&
+        isValidCampus(data.campus) &&
+        data.building is string && data.building.size() <= 120 &&
+        data.room is string && data.room.size() <= 80 &&
+        data.department is string && data.department.size() <= 120 &&
+        data.custodian is string && data.custodian.size() <= 120 &&
+        data.status is string && data.status.size() <= 32 && data.status in ['In use', 'Under repair', 'Reserved', 'Disposed'] &&
+        data.cost is number && data.cost >= 0 && data.cost <= 500000000 &&
+        data.acquisitionDate is string && data.acquisitionDate.size() <= 32 &&
+        data.inServiceDate is string && data.inServiceDate.size() <= 32 &&
+        data.usefulLifeYears is number && data.usefulLifeYears >= 1 && data.usefulLifeYears <= 50 &&
+        data.serialNo is string && data.serialNo.size() <= 80 &&
+        data.isIT is bool &&
+        (!('formType' in data) || (data.formType is string && data.formType in ['PAR', 'ICS'])) &&
+        isOptString(data, 'qrCodeValue', 600) &&
+        isOptString(data, 'qrGeneratedAt', 40) &&
+        isOptBool(data, 'qrTagPrinted') &&
+        isOptNumber(data, 'repairsCount') &&
+        isOptBool(data, 'hasDuplicateSerial') &&
+        isOptBool(data, 'reportedLostOrDamaged') &&
+        isOptBool(data, 'isRetired') &&
+        (!('itSpecs' in data) || isValidItSpecs(data.itSpecs)) &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRequest(data) {
+      return data.keys().hasAll([
+          'id', 'orgId', 'requestNo', 'itemName', 'category', 'quantity', 'estimatedCost',
+          'campus', 'department', 'requestedBy', 'dateSubmitted', 'status', 'justification',
+          'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'orgId', 'requestNo', 'itemName', 'category', 'quantity', 'estimatedCost',
+          'campus', 'department', 'requestedBy', 'dateSubmitted', 'status', 'justification',
+          'returnNote', 'deliveryRemarks', 'chargeCode', 'recordedAssetId', 'recordedAssetNo',
+          'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.orgId == 'CHMSU' &&
+        data.requestNo is string && data.requestNo.size() >= 1 && data.requestNo.size() <= 48 &&
+        data.itemName is string && data.itemName.size() >= 1 && data.itemName.size() <= 200 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 64 &&
+        data.quantity is number && data.quantity >= 1 && data.quantity <= 10000 &&
+        data.estimatedCost is number && data.estimatedCost >= 0 && data.estimatedCost <= 500000000 &&
+        isValidCampus(data.campus) &&
+        data.department is string && data.department.size() <= 120 &&
+        data.requestedBy is string && data.requestedBy.size() <= 120 &&
+        data.dateSubmitted is string && data.dateSubmitted.size() <= 32 &&
+        data.status is string && data.status.size() >= 1 && data.status.size() <= 64 &&
+        data.justification is string && data.justification.size() <= 500 &&
+        isOptString(data, 'returnNote', 500) &&
+        isOptString(data, 'deliveryRemarks', 300) &&
+        isOptString(data, 'chargeCode', 64) &&
+        isOptString(data, 'recordedAssetId', 128) &&
+        isOptString(data, 'recordedAssetNo', 48) &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProcurementOrder(data) {
+      return data.keys().hasAll([
+          'id', 'orgId', 'poNumber', 'itemDescription', 'category', 'quantity', 'unitCost',
+          'totalCost', 'supplier', 'orderDate', 'expectedDate', 'status', 'campus',
+          'department', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'orgId', 'poNumber', 'iarNumber', 'itemDescription', 'category', 'quantity',
+          'unitCost', 'totalCost', 'supplier', 'procurementMode', 'orderDate', 'expectedDate',
+          'deliveryDate', 'status', 'campus', 'department', 'requisitionRef', 'inspectorName',
+          'rejectionReason', 'recordedAssetId', 'recordedAssetNo', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.orgId == 'CHMSU' &&
+        data.poNumber is string && data.poNumber.size() >= 1 && data.poNumber.size() <= 48 &&
+        isOptString(data, 'iarNumber', 48) &&
+        data.itemDescription is string && data.itemDescription.size() >= 1 && data.itemDescription.size() <= 240 &&
+        data.category is string && data.category.size() <= 64 &&
+        data.quantity is number && data.quantity >= 1 && data.quantity <= 10000 &&
+        data.unitCost is number && data.unitCost >= 0 &&
+        data.totalCost is number && data.totalCost >= 0 &&
+        data.supplier is string && data.supplier.size() <= 160 &&
+        isOptString(data, 'procurementMode', 120) &&
+        data.orderDate is string && data.orderDate.size() <= 32 &&
+        data.expectedDate is string && data.expectedDate.size() <= 32 &&
+        isOptString(data, 'deliveryDate', 32) &&
+        data.status is string && data.status.size() >= 1 && data.status.size() <= 64 &&
+        isValidCampus(data.campus) &&
+        data.department is string && data.department.size() <= 120 &&
+        isOptString(data, 'requisitionRef', 48) &&
+        isOptString(data, 'inspectorName', 120) &&
+        isOptString(data, 'rejectionReason', 500) &&
+        isOptString(data, 'recordedAssetId', 128) &&
+        isOptString(data, 'recordedAssetNo', 48) &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRepairTicket(data) {
+      return data.keys().hasAll([
+          'id', 'orgId', 'ticketNo', 'assetId', 'assetNo', 'assetName', 'campus', 'location',
+          'reportedBy', 'dateReported', 'issue', 'urgency', 'column',
+          'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'orgId', 'ticketNo', 'assetId', 'assetNo', 'assetName', 'campus', 'location',
+          'reportedBy', 'dateReported', 'issue', 'urgency', 'column', 'assignedTo',
+          'contractorType', 'expectedDate', 'estimatedCost', 'actualCost', 'completionDate',
+          'workDoneNotes', 'partsRequestedReason', 'reopenReason', 'notRepairableReason',
+          'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.orgId == 'CHMSU' &&
+        data.ticketNo is string && data.ticketNo.size() >= 1 && data.ticketNo.size() <= 48 &&
+        data.assetId is string && data.assetId.size() <= 128 &&
+        data.assetNo is string && data.assetNo.size() <= 48 &&
+        data.assetName is string && data.assetName.size() <= 200 &&
+        isValidCampus(data.campus) &&
+        data.location is string && data.location.size() <= 160 &&
+        data.reportedBy is string && data.reportedBy.size() <= 120 &&
+        data.dateReported is string && data.dateReported.size() <= 32 &&
+        data.issue is string && data.issue.size() >= 1 && data.issue.size() <= 500 &&
+        data.urgency is string && data.urgency in ['Low', 'Medium', 'High', 'Critical'] &&
+        data.column is string && data.column.size() >= 1 && data.column.size() <= 48 &&
+        isOptString(data, 'assignedTo', 120) &&
+        isOptString(data, 'contractorType', 64) &&
+        isOptString(data, 'expectedDate', 32) &&
+        isOptNumber(data, 'estimatedCost') &&
+        isOptNumber(data, 'actualCost') &&
+        isOptString(data, 'completionDate', 32) &&
+        isOptString(data, 'workDoneNotes', 500) &&
+        isOptString(data, 'partsRequestedReason', 500) &&
+        isOptString(data, 'reopenReason', 500) &&
+        isOptString(data, 'notRepairableReason', 500) &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTransferRecord(data) {
+      return data.keys().hasAll([
+          'id', 'orgId', 'trfNo', 'assetId', 'assetNo', 'assetName', 'category', 'cost',
+          'fromCustodian', 'toCustodian', 'fromCampus', 'toCampus', 'fromBuilding',
+          'toBuilding', 'fromRoom', 'toRoom', 'reason', 'dateRequested', 'status',
+          'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'orgId', 'trfNo', 'assetId', 'assetNo', 'assetName', 'category', 'cost',
+          'fromCustodian', 'toCustodian', 'fromCampus', 'toCampus', 'fromBuilding',
+          'toBuilding', 'fromRoom', 'toRoom', 'reason', 'dateRequested', 'status',
+          'declineReason', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.orgId == 'CHMSU' &&
+        data.trfNo is string && data.trfNo.size() >= 1 && data.trfNo.size() <= 48 &&
+        data.assetId is string && data.assetId.size() <= 128 &&
+        data.assetNo is string && data.assetNo.size() <= 48 &&
+        data.assetName is string && data.assetName.size() <= 200 &&
+        data.category is string && data.category.size() <= 64 &&
+        data.cost is number && data.cost >= 0 &&
+        data.fromCustodian is string && data.fromCustodian.size() <= 120 &&
+        data.toCustodian is string && data.toCustodian.size() <= 120 &&
+        isValidCampus(data.fromCampus) &&
+        isValidCampus(data.toCampus) &&
+        data.fromBuilding is string && data.fromBuilding.size() <= 120 &&
+        data.toBuilding is string && data.toBuilding.size() <= 120 &&
+        data.fromRoom is string && data.fromRoom.size() <= 80 &&
+        data.toRoom is string && data.toRoom.size() <= 80 &&
+        data.reason is string && data.reason.size() <= 500 &&
+        data.dateRequested is string && data.dateRequested.size() <= 32 &&
+        data.status is string && data.status.size() >= 1 && data.status.size() <= 48 &&
+        isOptString(data, 'declineReason', 500) &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLossDamageReport(data) {
+      return data.keys().hasAll([
+          'id', 'orgId', 'reportNo', 'assetId', 'assetNo', 'assetName', 'reportedBy',
+          'dateReported', 'incidentType', 'circumstances', 'policeReportAttached', 'status',
+          'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'orgId', 'reportNo', 'assetId', 'assetNo', 'assetName', 'reportedBy',
+          'dateReported', 'incidentType', 'circumstances', 'policeReportAttached', 'status',
+          'reviewNotes', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.orgId == 'CHMSU' &&
+        data.reportNo is string && data.reportNo.size() >= 1 && data.reportNo.size() <= 48 &&
+        data.assetId is string && data.assetId.size() <= 128 &&
+        data.assetNo is string && data.assetNo.size() <= 48 &&
+        data.assetName is string && data.assetName.size() <= 200 &&
+        data.reportedBy is string && data.reportedBy.size() <= 120 &&
+        data.dateReported is string && data.dateReported.size() <= 32 &&
+        data.incidentType is string && data.incidentType in ['Lost', 'Stolen', 'Accidentally Damaged'] &&
+        data.circumstances is string && data.circumstances.size() <= 1000 &&
+        data.policeReportAttached is bool &&
+        data.status is string && data.status.size() <= 48 &&
+        isOptString(data, 'reviewNotes', 500) &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRetiredAsset(data) {
+      return data.keys().hasAll([
+          'id', 'orgId', 'assetNo', 'name', 'category', 'campus', 'retiredDate', 'method',
+          'reason', 'cost', 'salvageValue', 'committeeResolutionNo',
+          'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'orgId', 'assetNo', 'name', 'category', 'campus', 'retiredDate', 'method',
+          'reason', 'cost', 'salvageValue', 'committeeResolutionNo', 'status',
+          'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.orgId == 'CHMSU' &&
+        data.assetNo is string && data.assetNo.size() >= 1 && data.assetNo.size() <= 48 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 200 &&
+        data.category is string && data.category.size() <= 64 &&
+        isValidCampus(data.campus) &&
+        data.retiredDate is string && data.retiredDate.size() <= 32 &&
+        data.method is string && data.method.size() <= 48 &&
+        data.reason is string && data.reason.size() <= 500 &&
+        data.cost is number && data.cost >= 0 &&
+        data.salvageValue is number && data.salvageValue >= 0 &&
+        data.committeeResolutionNo is string && data.committeeResolutionNo.size() <= 64 &&
+        isOptString(data, 'status', 48) &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidActivityLog(data) {
+      return data.keys().hasAll(['id', 'orgId', 'timestamp', 'user', 'action', 'details', 'createdByUid', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'orgId', 'timestamp', 'user', 'action', 'details', 'campus', 'createdByUid', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.orgId == 'CHMSU' &&
+        data.timestamp is string && data.timestamp.size() <= 40 &&
+        data.user is string && data.user.size() <= 120 &&
+        data.action is string && data.action.size() <= 120 &&
+        data.details is string && data.details.size() <= 600 &&
+        isOptString(data, 'campus', 32) &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['id', 'orgId', 'title', 'subtitle', 'read', 'createdByUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'orgId', 'title', 'subtitle', 'dueText', 'dueType', 'read', 'actionText', 'actionRoute', 'createdByUid', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.orgId == 'CHMSU' &&
+        data.title is string && data.title.size() <= 160 &&
+        data.subtitle is string && data.subtitle.size() <= 400 &&
+        isOptString(data, 'dueText', 64) &&
+        (!('dueType' in data) || (data.dueType is string && data.dueType in ['urgent', 'warning', 'info'])) &&
+        data.read is bool &&
+        isOptString(data, 'actionText', 64) &&
+        isOptString(data, 'actionRoute', 64) &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSystemSettings(data) {
+      return data.keys().hasAll(['orgId', 'ppeThreshold', 'approachingDays', 'recentDays', 'licenseAlertDays', 'residualPercent', 'updatedByUid', 'updatedAt']) &&
+        data.keys().hasOnly(['orgId', 'ppeThreshold', 'approachingDays', 'recentDays', 'licenseAlertDays', 'residualPercent', 'updatedByUid', 'updatedAt']) &&
+        data.orgId == 'CHMSU' &&
+        data.ppeThreshold is number && data.ppeThreshold >= 1000 && data.ppeThreshold <= 10000000 &&
+        data.approachingDays is number && data.approachingDays >= 1 && data.approachingDays <= 1000 &&
+        data.recentDays is number && data.recentDays >= 1 && data.recentDays <= 1000 &&
+        data.licenseAlertDays is number && data.licenseAlertDays >= 1 && data.licenseAlertDays <= 365 &&
+        data.residualPercent is number && data.residualPercent >= 0 && data.residualPercent <= 50 &&
+        isValidId(data.updatedByUid) &&
+        data.updatedAt is timestamp;
+    }
+
+    // =========================================================
+    // COLLECTION RULES
+    // =========================================================
+
+    // 1. USERS (PII Isolated - Pillar 6)
+    match /users/{userId} {
+      allow get: if isVerified() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isBootstrappedAdmin() && resource.data.orgId == 'CHMSU';
+      allow create: if isVerified() && isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().email == request.auth.token.email &&
+            incoming().role == 'Department staff'
+          )
+        );
+      allow update: if isVerified() && isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isAdmin() && (incoming().role != 'Admin' || incoming().email == 'byyybobby3@gmail.com') && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'campus', 'department', 'avatarText', 'updatedAt'])) ||
+          (isOwner(userId) && incoming().role == existing().role && incoming().email == existing().email && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'campus', 'department', 'avatarText', 'updatedAt']))
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // 2. ASSETS (Institutional Property Register + Automated QR)
+    match /assets/{assetId} {
+      allow get: if isVerified() && isValidId(assetId) && existing().orgId == 'CHMSU';
+      allow list: if isVerified() && resource.data.orgId == 'CHMSU';
+      allow create: if isVerified() && isValidId(assetId) &&
+        isValidAsset(incoming()) &&
+        incoming().id == assetId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        hasRole(['Property/Supply officer', 'Technician', 'Department head', 'Department staff', 'Technician', 'Technician']);
+      allow update: if isVerified() && isValidId(assetId) &&
+        isValidAsset(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().status != 'Disposed' && (
+              // Action: Supply/IT record & QR update
+              (hasRole(['Property/Supply officer', 'Technician']) && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'building', 'room', 'custodian', 'campus', 'department', 'serialNo', 'hasDuplicateSerial', 'status', 'qrCodeValue', 'qrTagPrinted', 'itSpecs', 'repairsCount', 'reportedLostOrDamaged', 'isRetired', 'updatedAt'])) ||
+              // Action: Mark QR tag printed
+              (incoming().diff(existing()).affectedKeys().hasOnly(['qrTagPrinted', 'updatedAt'])) ||
+              // Action: Maintenance repair status update
+              (hasRole(['Technician', 'Technician', 'Department staff']) && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'repairsCount', 'reportedLostOrDamaged', 'updatedAt']))
+            )
+          )
+        );
+      allow delete: if isAdmin() && isValidId(assetId);
+    }
+
+    // 3. REQUESTS (W1 Requisitions)
+    match /requests/{requestId} {
+      allow get: if isVerified() && isValidId(requestId) && existing().orgId == 'CHMSU';
+      allow list: if isVerified() && resource.data.orgId == 'CHMSU';
+      allow create: if isVerified() && isValidId(requestId) &&
+        isValidRequest(incoming()) &&
+        incoming().id == requestId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(requestId) &&
+        isValidRequest(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            !(existing().status in ['Closed', 'Cancelled', 'Rejected']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'returnNote', 'recordedAssetId', 'recordedAssetNo', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(requestId);
+    }
+
+    // 4. PROCUREMENT ORDERS (W2 Buying & Receiving)
+    match /procurementOrders/{orderId} {
+      allow get: if isVerified() && isValidId(orderId) && existing().orgId == 'CHMSU';
+      allow list: if isVerified() && resource.data.orgId == 'CHMSU';
+      allow create: if isVerified() && isValidId(orderId) &&
+        isValidProcurementOrder(incoming()) &&
+        incoming().id == orderId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(orderId) &&
+        isValidProcurementOrder(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().status != 'Issued to custodian' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'supplier', 'procurementMode', 'expectedDate', 'deliveryDate', 'inspectorName', 'rejectionReason', 'recordedAssetId', 'recordedAssetNo', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // 5. REPAIR TICKETS (W4 Maintenance)
+    match /repairTickets/{ticketId} {
+      allow get: if isVerified() && isValidId(ticketId) && existing().orgId == 'CHMSU';
+      allow list: if isVerified() && resource.data.orgId == 'CHMSU';
+      allow create: if isVerified() && isValidId(ticketId) &&
+        isValidRepairTicket(incoming()) &&
+        incoming().id == ticketId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(ticketId) &&
+        isValidRepairTicket(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().column != 'Done' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['column', 'assignedTo', 'contractorType', 'expectedDate', 'estimatedCost', 'actualCost', 'completionDate', 'workDoneNotes', 'partsRequestedReason', 'reopenReason', 'notRepairableReason', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(ticketId);
+    }
+
+    // 6. TRANSFER RECORDS (W3 Transfers)
+    match /transferRecords/{transferId} {
+      allow get: if isVerified() && isValidId(transferId) && existing().orgId == 'CHMSU';
+      allow list: if isVerified() && resource.data.orgId == 'CHMSU';
+      allow create: if isVerified() && isValidId(transferId) &&
+        isValidTransferRecord(incoming()) &&
+        incoming().id == transferId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(transferId) &&
+        isValidTransferRecord(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            !(existing().status in ['Completed', 'Declined', 'Cancelled']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'declineReason', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(transferId);
+    }
+
+    // 7. LOSS / DAMAGE REPORTS (W4 RLSDDP)
+    match /lossDamageReports/{reportId} {
+      allow get: if isVerified() && isValidId(reportId) && existing().orgId == 'CHMSU';
+      allow list: if isVerified() && resource.data.orgId == 'CHMSU';
+      allow create: if isVerified() && isValidId(reportId) &&
+        isValidLossDamageReport(incoming()) &&
+        incoming().id == reportId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(reportId) &&
+        isValidLossDamageReport(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            hasRole(['Property/Supply officer', 'Property/Supply officer', 'Admin']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewNotes', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(reportId);
+    }
+
+    // 8. RETIRED ASSETS (W5 Disposal / IIRUP)
+    match /retiredAssets/{retiredId} {
+      allow get: if isVerified() && isValidId(retiredId) && existing().orgId == 'CHMSU';
+      allow list: if isVerified() && resource.data.orgId == 'CHMSU';
+      allow create: if isVerified() && isValidId(retiredId) &&
+        isValidRetiredAsset(incoming()) &&
+        incoming().id == retiredId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(retiredId) &&
+        isValidRetiredAsset(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().status != 'Disposed' &&
+            hasRole(['Property/Supply officer', 'Property/Supply officer', 'Admin', 'Admin']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'salvageValue', 'method', 'committeeResolutionNo', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(retiredId);
+    }
+
+    // 9. ACTIVITY LOGS (Append-Only Audit Trail)
+    match /activityLogs/{logId} {
+      allow get: if isVerified() && isValidId(logId) && existing().orgId == 'CHMSU';
+      allow list: if isVerified() && resource.data.orgId == 'CHMSU';
+      allow create: if isVerified() && isValidId(logId) &&
+        isValidActivityLog(incoming()) &&
+        incoming().id == logId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(logId);
+    }
+
+    // 10. NOTIFICATIONS
+    match /notifications/{notifId} {
+      allow get: if isVerified() && isValidId(notifId) && existing().orgId == 'CHMSU';
+      allow list: if isVerified() && resource.data.orgId == 'CHMSU';
+      allow create: if isVerified() && isValidId(notifId) &&
+        isValidNotification(incoming()) &&
+        incoming().id == notifId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(notifId) &&
+        isValidNotification(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['read', 'updatedAt'])
+        );
+      allow delete: if isVerified() && isValidId(notifId) && (isAdmin() || existing().createdByUid == request.auth.uid);
+    }
+
+    // 11. SYSTEM SETTINGS
+    match /settings/{settingId} {
+      allow get: if isVerified() && isValidId(settingId) && settingId == 'system';
+      allow list: if false;
+      allow create: if isVerified() && settingId == 'system' &&
+        isValidSystemSettings(incoming()) &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        hasRole(['Property/Supply officer', 'Technician']);
+      allow update: if isVerified() && settingId == 'system' &&
+        isValidSystemSettings(incoming()) &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        hasRole(['Property/Supply officer', 'Technician']) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['ppeThreshold', 'approachingDays', 'recentDays', 'licenseAlertDays', 'residualPercent', 'updatedByUid', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // 12. CONNECTION HEALTH PROBE
+    match /test/connection {
+      allow get: if isSignedIn();
+      allow list, write: if false;
+    }
+  }
+}

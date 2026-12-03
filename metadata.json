@@ -1,0 +1,6 @@
+{
+  "name": "CHMSU Asset & IT Resource Management System",
+  "description": "Comprehensive prototype for Carlos Hilado Memorial State University asset tracking, depreciation, IT inventory, procurement, and maintenance management for the Talisay Campus.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

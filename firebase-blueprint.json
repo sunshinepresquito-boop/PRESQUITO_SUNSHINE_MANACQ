@@ -1,0 +1,468 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated CHMSU personnel profile and assigned institutional role.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orgId": {
+          "type": "string",
+          "enum": ["CHMSU"],
+          "maxLength": 16
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "Admin",
+            "Department staff",
+            "Department head",
+            "Property/Supply officer",
+            "Accounting officer",
+            "Approving official",
+            "Maintenance supervisor",
+            "Technician",
+            "IT office",
+            "Internal auditor",
+            "Management"
+          ],
+          "maxLength": 40
+        },
+        "campus": {
+          "type": "string",
+          "enum": ["Talisay", "Fortune Towne", "Binalbagan", "Alijis"],
+          "maxLength": 32
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "avatarText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "orgId", "name", "email", "role", "campus", "department", "avatarText", "createdAt", "updatedAt"]
+    },
+    "AssetRecord": {
+      "title": "AssetRecord",
+      "description": "CHMSU institutional property or IT equipment record with automated QR payload.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orgId": {
+          "type": "string",
+          "enum": ["CHMSU"],
+          "maxLength": 16
+        },
+        "assetNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "campus": {
+          "type": "string",
+          "enum": ["Talisay", "Fortune Towne", "Binalbagan", "Alijis"],
+          "maxLength": 32
+        },
+        "building": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "room": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "custodian": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["In use", "Under repair", "Reserved", "Disposed"],
+          "maxLength": 32
+        },
+        "cost": {
+          "type": "number"
+        },
+        "acquisitionDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "inServiceDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "usefulLifeYears": {
+          "type": "number"
+        },
+        "serialNo": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "isIT": {
+          "type": "boolean"
+        },
+        "formType": {
+          "type": "string",
+          "enum": ["PAR", "ICS"],
+          "maxLength": 8
+        },
+        "qrCodeValue": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "qrGeneratedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "qrTagPrinted": {
+          "type": "boolean"
+        },
+        "repairsCount": {
+          "type": "number"
+        },
+        "hasDuplicateSerial": {
+          "type": "boolean"
+        },
+        "reportedLostOrDamaged": {
+          "type": "boolean"
+        },
+        "isRetired": {
+          "type": "boolean"
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "orgId", "assetNo", "name", "category", "campus", "building", "room", "department", "custodian", "status", "cost", "acquisitionDate", "inServiceDate", "usefulLifeYears", "serialNo", "isIT", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "RequisitionRecord": {
+      "title": "RequisitionRecord",
+      "description": "W1 equipment or supply requisition workflow document.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["CHMSU"], "maxLength": 16 },
+        "requestNo": { "type": "string", "maxLength": 48 },
+        "itemName": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 64 },
+        "quantity": { "type": "number" },
+        "estimatedCost": { "type": "number" },
+        "campus": { "type": "string", "maxLength": 32 },
+        "department": { "type": "string", "maxLength": 120 },
+        "requestedBy": { "type": "string", "maxLength": 120 },
+        "dateSubmitted": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "maxLength": 64 },
+        "justification": { "type": "string", "maxLength": 500 },
+        "returnNote": { "type": "string", "maxLength": 500 },
+        "recordedAssetId": { "type": "string", "maxLength": 128 },
+        "recordedAssetNo": { "type": "string", "maxLength": 48 },
+        "createdByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orgId", "requestNo", "itemName", "category", "quantity", "estimatedCost", "campus", "department", "requestedBy", "dateSubmitted", "status", "justification", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "ProcurementOrderRecord": {
+      "title": "ProcurementOrderRecord",
+      "description": "W2 Buying and Receiving procurement order and inspection gate record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["CHMSU"], "maxLength": 16 },
+        "poNumber": { "type": "string", "maxLength": 48 },
+        "iarNumber": { "type": "string", "maxLength": 48 },
+        "itemDescription": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 64 },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "supplier": { "type": "string", "maxLength": 160 },
+        "procurementMode": { "type": "string", "maxLength": 120 },
+        "orderDate": { "type": "string", "maxLength": 32 },
+        "expectedDate": { "type": "string", "maxLength": 32 },
+        "deliveryDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "maxLength": 64 },
+        "campus": { "type": "string", "maxLength": 32 },
+        "department": { "type": "string", "maxLength": 120 },
+        "requisitionRef": { "type": "string", "maxLength": 48 },
+        "inspectorName": { "type": "string", "maxLength": 120 },
+        "rejectionReason": { "type": "string", "maxLength": 500 },
+        "recordedAssetId": { "type": "string", "maxLength": 128 },
+        "recordedAssetNo": { "type": "string", "maxLength": 48 },
+        "createdByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orgId", "poNumber", "itemDescription", "category", "quantity", "unitCost", "totalCost", "supplier", "orderDate", "expectedDate", "status", "campus", "department", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "RepairTicketRecord": {
+      "title": "RepairTicketRecord",
+      "description": "W4 Maintenance and repair work order ticket.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["CHMSU"], "maxLength": 16 },
+        "ticketNo": { "type": "string", "maxLength": 48 },
+        "assetId": { "type": "string", "maxLength": 128 },
+        "assetNo": { "type": "string", "maxLength": 48 },
+        "assetName": { "type": "string", "maxLength": 200 },
+        "campus": { "type": "string", "maxLength": 32 },
+        "location": { "type": "string", "maxLength": 160 },
+        "reportedBy": { "type": "string", "maxLength": 120 },
+        "dateReported": { "type": "string", "maxLength": 32 },
+        "issue": { "type": "string", "maxLength": 500 },
+        "urgency": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"], "maxLength": 16 },
+        "column": { "type": "string", "maxLength": 48 },
+        "assignedTo": { "type": "string", "maxLength": 120 },
+        "contractorType": { "type": "string", "maxLength": 64 },
+        "expectedDate": { "type": "string", "maxLength": 32 },
+        "estimatedCost": { "type": "number" },
+        "actualCost": { "type": "number" },
+        "completionDate": { "type": "string", "maxLength": 32 },
+        "workDoneNotes": { "type": "string", "maxLength": 500 },
+        "partsRequestedReason": { "type": "string", "maxLength": 500 },
+        "reopenReason": { "type": "string", "maxLength": 500 },
+        "notRepairableReason": { "type": "string", "maxLength": 500 },
+        "createdByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orgId", "ticketNo", "assetId", "assetNo", "assetName", "campus", "location", "reportedBy", "dateReported", "issue", "urgency", "column", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "TransferRecordDoc": {
+      "title": "TransferRecordDoc",
+      "description": "W3 Property Transfer Report workflow document.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["CHMSU"], "maxLength": 16 },
+        "trfNo": { "type": "string", "maxLength": 48 },
+        "assetId": { "type": "string", "maxLength": 128 },
+        "assetNo": { "type": "string", "maxLength": 48 },
+        "assetName": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 64 },
+        "cost": { "type": "number" },
+        "fromCustodian": { "type": "string", "maxLength": 120 },
+        "toCustodian": { "type": "string", "maxLength": 120 },
+        "fromCampus": { "type": "string", "maxLength": 32 },
+        "toCampus": { "type": "string", "maxLength": 32 },
+        "fromBuilding": { "type": "string", "maxLength": 120 },
+        "toBuilding": { "type": "string", "maxLength": 120 },
+        "fromRoom": { "type": "string", "maxLength": 80 },
+        "toRoom": { "type": "string", "maxLength": 80 },
+        "reason": { "type": "string", "maxLength": 500 },
+        "dateRequested": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "maxLength": 48 },
+        "declineReason": { "type": "string", "maxLength": 500 },
+        "createdByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orgId", "trfNo", "assetId", "assetNo", "assetName", "category", "cost", "fromCustodian", "toCustodian", "fromCampus", "toCampus", "fromBuilding", "toBuilding", "fromRoom", "toRoom", "reason", "dateRequested", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "LossDamageReportDoc": {
+      "title": "LossDamageReportDoc",
+      "description": "W4 RLSDDP incident report for lost, stolen, or damaged property.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["CHMSU"], "maxLength": 16 },
+        "reportNo": { "type": "string", "maxLength": 48 },
+        "assetId": { "type": "string", "maxLength": 128 },
+        "assetNo": { "type": "string", "maxLength": 48 },
+        "assetName": { "type": "string", "maxLength": 200 },
+        "reportedBy": { "type": "string", "maxLength": 120 },
+        "dateReported": { "type": "string", "maxLength": 32 },
+        "incidentType": { "type": "string", "enum": ["Lost", "Stolen", "Accidentally Damaged"], "maxLength": 32 },
+        "circumstances": { "type": "string", "maxLength": 1000 },
+        "policeReportAttached": { "type": "boolean" },
+        "status": { "type": "string", "maxLength": 48 },
+        "reviewNotes": { "type": "string", "maxLength": 500 },
+        "createdByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orgId", "reportNo", "assetId", "assetNo", "assetName", "reportedBy", "dateReported", "incidentType", "circumstances", "policeReportAttached", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "RetiredAssetDoc": {
+      "title": "RetiredAssetDoc",
+      "description": "W5 Retired and disposed asset record (IIRUP).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["CHMSU"], "maxLength": 16 },
+        "assetNo": { "type": "string", "maxLength": 48 },
+        "name": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 64 },
+        "campus": { "type": "string", "maxLength": 32 },
+        "retiredDate": { "type": "string", "maxLength": 32 },
+        "method": { "type": "string", "maxLength": 48 },
+        "reason": { "type": "string", "maxLength": 500 },
+        "cost": { "type": "number" },
+        "salvageValue": { "type": "number" },
+        "committeeResolutionNo": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "maxLength": 48 },
+        "createdByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orgId", "assetNo", "name", "category", "campus", "retiredDate", "method", "reason", "cost", "salvageValue", "committeeResolutionNo", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "ActivityLogDoc": {
+      "title": "ActivityLogDoc",
+      "description": "Append-only institutional audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["CHMSU"], "maxLength": 16 },
+        "timestamp": { "type": "string", "maxLength": 40 },
+        "user": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 600 },
+        "campus": { "type": "string", "maxLength": 32 },
+        "createdByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orgId", "timestamp", "user", "action", "details", "createdByUid", "createdAt"]
+    },
+    "NotificationDoc": {
+      "title": "NotificationDoc",
+      "description": "Workflow alert and action notification for CHMSU offices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "enum": ["CHMSU"], "maxLength": 16 },
+        "title": { "type": "string", "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 400 },
+        "dueText": { "type": "string", "maxLength": 64 },
+        "dueType": { "type": "string", "enum": ["urgent", "warning", "info"], "maxLength": 16 },
+        "read": { "type": "boolean" },
+        "actionText": { "type": "string", "maxLength": 64 },
+        "actionRoute": { "type": "string", "maxLength": 64 },
+        "createdByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orgId", "title", "subtitle", "read", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "SystemSettingsDoc": {
+      "title": "SystemSettingsDoc",
+      "description": "Shared university thresholds for PPE capitalization, depreciation, and license alerts.",
+      "type": "object",
+      "properties": {
+        "orgId": { "type": "string", "enum": ["CHMSU"], "maxLength": 16 },
+        "ppeThreshold": { "type": "number" },
+        "approachingDays": { "type": "number" },
+        "recentDays": { "type": "number" },
+        "licenseAlertDays": { "type": "number" },
+        "residualPercent": { "type": "number" },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orgId", "ppeThreshold", "approachingDays", "recentDays", "licenseAlertDays", "residualPercent", "updatedByUid", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and institutional RBAC role assignments (owner or Admin read only)."
+    },
+    "/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/AssetRecord" },
+      "description": "Live CHMSU acquired and modified assets with automated QR code payloads."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/RequisitionRecord" },
+      "description": "W1 equipment requisition records."
+    },
+    "/procurementOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/ProcurementOrderRecord" },
+      "description": "W2 Buying & Receiving procurement orders."
+    },
+    "/repairTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/RepairTicketRecord" },
+      "description": "W4 maintenance and repair work order tickets."
+    },
+    "/transferRecords/{transferId}": {
+      "schema": { "$ref": "#/entities/TransferRecordDoc" },
+      "description": "W3 Property Transfer Report records."
+    },
+    "/lossDamageReports/{reportId}": {
+      "schema": { "$ref": "#/entities/LossDamageReportDoc" },
+      "description": "W4 RLSDDP incident reports for lost, stolen, or damaged assets."
+    },
+    "/retiredAssets/{retiredId}": {
+      "schema": { "$ref": "#/entities/RetiredAssetDoc" },
+      "description": "W5 retired and disposed asset records."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLogDoc" },
+      "description": "Append-only institutional audit log entries."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationDoc" },
+      "description": "Real-time workflow notifications."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SystemSettingsDoc" },
+      "description": "Shared university configuration parameters (system doc)."
+    }
+  }
+}
