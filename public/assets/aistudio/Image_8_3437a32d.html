@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-page-bg" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Carlos Hilado Memorial State University - Requisition &amp; Tracking</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d4dae9",
+            "primary-container": "#1f3fbf",
+            "primary-fixed": "#dee1ff",
+            "primary": "#00279c",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#dae3f4",
+            "surface-container-high": "#e3e8f7",
+            "on-secondary-fixed-variant": "#005319",
+            "outline-variant": "#c5c5d6",
+            "inverse-on-surface": "#ecf0ff",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#464f5c",
+            "surface-container": "#e8eefd",
+            "on-primary-fixed-variant": "#1236b8",
+            "tertiary-fixed-dim": "#bec7d7",
+            "page-bg": "#F5F7FA",
+            "error-container": "#ffdad6",
+            "secondary": "#006e24",
+            "background": "#f9f9ff",
+            "surface-tint": "#3551d0",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "on-primary-container": "#b0bcff",
+            "tertiary": "#2f3845",
+            "on-surface-variant": "#444654",
+            "on-secondary-container": "#007326",
+            "on-background": "#161c26",
+            "surface-bright": "#f9f9ff",
+            "primary-fixed-dim": "#b9c3ff",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#001258",
+            "on-tertiary-fixed": "#131c28",
+            "text-secondary": "#5B6472",
+            "surface-variant": "#dde2f2",
+            "on-surface": "#161c26",
+            "surface-container-highest": "#dde2f2",
+            "surface": "#f9f9ff",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#84f88c",
+            "status-warning": "#B7791F",
+            "surface-white": "#FFFFFF",
+            "on-tertiary-fixed-variant": "#3e4755",
+            "inverse-surface": "#2b313c",
+            "status-error": "#B3261E",
+            "surface-container-low": "#f0f3ff",
+            "on-tertiary-container": "#b8c1d1",
+            "secondary-fixed": "#86fb8f",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#6ade76",
+            "outline": "#757685",
+            "inverse-primary": "#b9c3ff",
+            "on-secondary-fixed": "#002106",
+            "border-subtle": "#D9DEE7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem",
+            "form": "6px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin-desktop": "2rem",
+            "gutter-desktop": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Open Sans"],
+            "label-sm": ["Open Sans"],
+            "headline-xl": ["Open Sans"],
+            "body-md": ["Open Sans"],
+            "body-sm": ["Open Sans"],
+            "label-lg": ["Open Sans"],
+            "headline-lg": ["Open Sans"],
+            "body-lg": ["Open Sans"],
+            "label-md": ["Open Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+            "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "headline-xl": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+            "headline-lg": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined[data-weight="fill"] {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col font-body-md text-on-surface bg-page-bg antialiased selection:bg-primary-fixed">
+<!-- TOP MASTHEAD & NAVBAR (Shared Component) -->
+<header class="bg-surface-white dark:bg-inverse-surface border-t-4 border-t-secondary border-b border-subtle dark:border-outline sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-space-lg h-16">
+<!-- Brand & Search cluster -->
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-secondary flex items-center justify-center text-on-secondary font-headline-md font-bold text-center">
+<span class="text-sm">CH</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface dark:text-inverse-on-surface tracking-tight leading-tight">Carlos Hilado Memorial State University</h1>
+<p class="text-body-sm font-body-sm text-text-secondary leading-none">Asset &amp; IT Resource Management System</p>
+</div>
+</div>
+<div class="hidden lg:flex items-center relative pl-space-md">
+<span class="material-symbols-outlined absolute left-7 text-text-secondary text-[18px]">search</span>
+<input class="h-9 w-80 pl-9 pr-3 bg-page-bg text-body-sm font-body-sm rounded-[6px] border border-border-subtle focus:border-primary-container focus:ring-0 text-on-surface placeholder:text-text-secondary" placeholder="Search assets, requisitions, inventory tags..." type="text"/>
+</div>
+</div>
+<!-- Navigation Links and Actions -->
+<div class="flex items-center gap-space-md">
+<nav class="hidden md:flex items-center gap-space-md">
+<span class="text-text-secondary font-body-md text-body-md flex items-center gap-1 cursor-default hover:bg-page-bg px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+            Campus: Talisay
+          </span>
+<span class="text-text-secondary font-body-md text-body-md flex items-center gap-1 cursor-default hover:bg-page-bg px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+            View as: Admin
+          </span>
+</nav>
+<div class="h-5 w-[1px] bg-border-subtle mx-1"></div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Notifications" class="w-9 h-9 flex items-center justify-center rounded hover:bg-page-bg dark:hover:bg-surface-container text-text-secondary transition-colors duration-150 relative" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="w-2 h-2 rounded-full bg-status-error absolute top-2 right-2"></span>
+</button>
+<button aria-label="Help" class="w-9 h-9 flex items-center justify-center rounded hover:bg-page-bg dark:hover:bg-surface-container text-text-secondary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+</button>
+</div>
+<!-- User Profile Avatar -->
+<div class="flex items-center gap-space-sm pl-2">
+<div class="w-8 h-8 rounded-full border border-border-subtle overflow-hidden bg-surface-container flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Official photographic corporate avatar of an academic administrative coordinator at Carlos Hilado Memorial State University wearing professional institutional attire, soft neutral indoor lighting, crisp composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPdNGJfxhS5plphQ79E80cq0xYrkbkjURUHGw1FtwCF8Atij9Hx8wmlI8WFmTwWRszviT-lIPZOQribuRNEIYJ-5P8kWLCZ7fYQSOxssgoP1Vql6PeKDQaohMMdRZILABPG6Z_lCFzlmJQkevGjXctQB4auk0j70AVjr5ASvyAvJSRYlnmA4CZE7gKimD39dnOuPbjZjS8HSQPPN9bHLv4hktkS3vXKOjdbSJA6MjevToN-kjJhvtRGw"/>
+</div>
+<div class="hidden xl:block text-left">
+<p class="text-label-md font-label-md text-on-surface leading-tight">Prof. M. Sison</p>
+<p class="text-label-sm font-label-sm text-text-secondary">College of Engineering</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- BODY VIEWPORT WITH FIXED 240PX SIDEBAR AND MAIN CANVAS -->
+<div class="flex-1 flex overflow-hidden">
+<!-- SIDEBAR NAVIGATION (Shared Component, 240px wide) -->
+<aside class="w-60 flex-shrink-0 bg-surface-white dark:bg-inverse-surface border-r border-subtle dark:border-outline flex flex-col justify-between h-[calc(100vh-4rem)]">
+<!-- Upper Section -->
+<div class="flex flex-col py-space-sm">
+<div class="px-space-md py-space-xs mb-2">
+<div class="text-label-sm font-label-sm uppercase text-text-secondary tracking-wider">Academic Portal</div>
+</div>
+<!-- Tab Items -->
+<nav class="flex flex-col space-y-1">
+<!-- Tab 1: Everyday tasks (ACTIVE) -->
+<div>
+<a class="border-l-4 border-primary-container bg-surface-container-low dark:bg-surface-container-highest text-primary font-label-md px-space-md py-space-sm flex items-center gap-space-sm transition-transform duration-100 active:scale-[0.99]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="task_alt" data-weight="fill">task_alt</span>
+<span>Everyday tasks</span>
+</a>
+<!-- Submenu under active tab -->
+<div class="bg-surface-container-lowest border-y border-border-subtle py-1.5 pl-6 pr-2 flex flex-col space-y-1">
+<a class="text-primary font-label-md text-label-md py-1 px-2 rounded-[4px] bg-surface-container-low flex items-center gap-2" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Request an item</span>
+</a>
+<a class="text-text-secondary hover:text-on-surface text-body-sm font-body-sm py-1 px-2 rounded-[4px] hover:bg-page-bg flex items-center gap-2" href="#tracking-panel">
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+<span>Track requests</span>
+</a>
+<a class="text-text-secondary hover:text-on-surface text-body-sm font-body-sm py-1 px-2 rounded-[4px] hover:bg-page-bg flex items-center gap-2" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+<span>Asset return logs</span>
+</a>
+</div>
+</div>
+<!-- Tab 2: Assets -->
+<a class="border-l-4 border-transparent text-text-secondary dark:text-outline-variant font-body-md px-space-md py-space-sm flex items-center gap-space-sm hover:bg-page-bg dark:hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span>Assets</span>
+</a>
+<!-- Tab 3: IT Resources -->
+<a class="border-l-4 border-transparent text-text-secondary dark:text-outline-variant font-body-md px-space-md py-space-sm flex items-center gap-space-sm hover:bg-page-bg dark:hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="devices">devices</span>
+<span>IT Resources</span>
+</a>
+<!-- Tab 4: Checking and reports -->
+<a class="border-l-4 border-transparent text-text-secondary dark:text-outline-variant font-body-md px-space-md py-space-sm flex items-center gap-space-sm hover:bg-page-bg dark:hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="monitoring">monitoring</span>
+<span>Checking and reports</span>
+</a>
+<!-- Tab 5: Admin -->
+<a class="border-l-4 border-transparent text-text-secondary dark:text-outline-variant font-body-md px-space-md py-space-sm flex items-center gap-space-sm hover:bg-page-bg dark:hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span>Admin</span>
+</a>
+</nav>
+</div>
+<!-- Footer CTA & Status Indicator -->
+<div class="p-space-md border-t border-subtle dark:border-outline space-y-3">
+<a class="w-full py-2 px-space-sm bg-surface-white border border-border-subtle text-on-surface text-label-md font-label-md rounded-[4px] hover:bg-page-bg transition-colors flex items-center justify-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px] text-text-secondary">support_agent</span>
+          Help &amp; Support
+        </a>
+<div class="flex items-center gap-2 text-text-secondary text-body-sm font-body-sm px-1">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="info">info</span>
+<span>Sample Data Active</span>
+</div>
+</div>
+</aside>
+<!-- MAIN SCROLLABLE CONTENT CANVAS (Max 1440px wide layout) -->
+<main class="flex-1 overflow-y-auto">
+<div class="max-w-[1440px] mx-auto p-6 md:p-8 space-y-6">
+<!-- BREADCRUMB & BACK ACTION -->
+<div class="flex flex-wrap items-center justify-between gap-4 pb-2 border-b border-border-subtle">
+<div class="flex items-center space-x-2 text-body-sm font-body-sm text-text-secondary">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Everyday tasks</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-label-md">Request an item (requisition)</span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-white border border-border-subtle rounded-[6px] text-label-md font-label-md text-on-surface hover:bg-page-bg transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+            Back
+          </button>
+</div>
+<!-- CONFIRMATION / REQUISITION TOAST BANNER -->
+<div class="bg-surface-white border border-secondary/40 border-l-4 border-l-secondary p-4 rounded-[6px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+<div>
+<p class="text-label-lg font-label-lg text-on-surface">Requisition Transmission Logged</p>
+<p class="text-body-md font-body-md text-text-secondary">
+                Your request <span class="font-bold text-on-surface">REQ-0123</span> was sent to your department head (<span class="text-on-surface font-semibold">Dean R. Villanueva</span>) for initial signature and technical validation.
+              </p>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 text-primary-container font-label-md text-label-md hover:underline whitespace-nowrap bg-surface-container-low rounded-[4px] border border-primary-container/20" href="#tracking-panel">
+            Track this request
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- 3-STEP REQUISITION WORKFLOW INDICATOR -->
+<section class="bg-surface-white border border-border-subtle rounded-[6px] p-5">
+<div class="text-label-sm font-label-sm text-text-secondary uppercase tracking-wider mb-4">Requisition Progress Workflow</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Step 1: Completed -->
+<div class="flex items-center gap-3 p-3 rounded-[6px] bg-surface-container-low border border-border-subtle">
+<div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-bold text-sm">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="min-w-0">
+<p class="text-label-sm font-label-sm text-secondary uppercase">Step 1 • Finished</p>
+<h2 class="text-label-md font-label-md text-on-surface truncate">What do you need</h2>
+<p class="text-body-sm font-body-sm text-text-secondary truncate">Epson EB-X51 (Qty: 2)</p>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="flex items-center gap-3 p-3 rounded-[6px] bg-surface-container-low border border-border-subtle">
+<div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-bold text-sm">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="min-w-0">
+<p class="text-label-sm font-label-sm text-secondary uppercase">Step 2 • Finished</p>
+<h2 class="text-label-md font-label-md text-on-surface truncate">Why you need it</h2>
+<p class="text-body-sm font-body-sm text-text-secondary truncate">Classroom Lecture Hall 2</p>
+</div>
+</div>
+<!-- Step 3: Active Blue Step -->
+<div class="flex items-center gap-3 p-3 rounded-[6px] bg-surface-white border-2 border-primary-container">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-white font-bold text-sm">
+                3
+              </div>
+<div class="min-w-0">
+<p class="text-label-sm font-label-sm text-primary uppercase font-bold">Step 3 • Active Review</p>
+<h2 class="text-label-md font-label-md text-on-surface truncate">Review and submit</h2>
+<p class="text-body-sm font-body-sm text-text-secondary truncate">Sign-off &amp; dispatch requisition</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FORM REVIEW PANEL & SUMMARY DRAWER -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Review Form (8 cols) -->
+<div class="lg:col-span-8 bg-surface-white border border-border-subtle rounded-[6px] p-6 space-y-6">
+<div class="flex items-center justify-between border-b border-border-subtle pb-4">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Requisition Summary &amp; Attestation</h2>
+<p class="text-body-sm font-body-sm text-text-secondary mt-0.5">Please review the item specifications, allocated unit funding, and curriculum requirements before sending.</p>
+</div>
+<span class="px-2.5 py-1 text-label-sm font-label-sm rounded-[4px] bg-[#FEF3C7] text-status-warning border border-status-warning/20">
+                Draft Pending Submission
+              </span>
+</div>
+<!-- Detailed Summary Box -->
+<div class="bg-page-bg border border-border-subtle rounded-[6px] p-5 space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary uppercase">Selected Item Details</span>
+<p class="text-headline-md font-headline-md text-on-surface mt-1">Epson EB-X51 XGA 3LCD Projector</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 text-label-sm font-label-sm rounded-[4px] bg-surface-white border border-border-subtle text-text-secondary">
+                      Category: Audio-Visual / IT Equipment
+                    </span>
+<span class="px-2 py-0.5 text-label-sm font-label-sm rounded-[4px] bg-[#E8F5E9] text-secondary font-bold">
+                      Quantity: 2 units
+                    </span>
+</div>
+</div>
+<div class="md:text-right border-t md:border-t-0 pt-2 md:pt-0 border-border-subtle">
+<span class="text-label-sm font-label-sm text-text-secondary uppercase">Financial Allocation</span>
+<p class="text-headline-xl font-headline-xl text-primary font-bold mt-1">PHP 56,000.00</p>
+<p class="text-body-sm font-body-sm text-text-secondary">PHP 28,000.00 each (COE Dept Capital Outlay)</p>
+</div>
+</div>
+<div class="border-t border-border-subtle pt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-body-sm font-body-sm">
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary block mb-1">Target Campus &amp; Division</span>
+<div class="flex items-center gap-1.5 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[16px] text-text-secondary">apartment</span>
+                    Talisay (Main) — College of Engineering
+                  </div>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary block mb-1">Required In-Class Date</span>
+<div class="flex items-center gap-1.5 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[16px] text-text-secondary">calendar_today</span>
+                    Oct 15, 2024 (Prior to Midterm Examination Cycle)
+                  </div>
+</div>
+</div>
+<!-- Official Justification -->
+<div class="border-t border-border-subtle pt-4">
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-sm font-label-sm text-text-secondary uppercase">Operational Justification</span>
+<button class="text-body-sm font-body-sm text-primary hover:underline flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">edit</span> Edit narrative
+                  </button>
+</div>
+<blockquote class="bg-surface-white border-l-2 border-primary-container p-3 text-body-md font-body-md text-on-surface italic rounded-r-[4px]">
+                  "Replacement for burned out classroom projector in Lecture Hall 2 for 1st Semester classes. Existing projector diagnosed with dead power board and optical panel degradation by campus IT technician."
+                </blockquote>
+</div>
+</div>
+<!-- Form Validation & Sign-off Fields -->
+<form class="space-y-4 pt-2">
+<div>
+<label class="flex items-center gap-1 text-label-md font-label-md text-on-surface mb-1">
+                  Requisitioning Officer Notes / Delivery Remarks
+                  <button class="text-text-secondary hover:text-on-surface" title="Explain special delivery instructions or physical room access constraints" type="button">
+<span class="material-symbols-outlined text-[16px]">help_outline</span>
+</button>
+</label>
+<input class="w-full h-9 px-3 bg-surface-white text-body-md font-body-md rounded-[6px] border border-border-subtle focus:border-primary-container focus:ring-0 text-on-surface" type="text" value="Please deliver directly to Room COE-LH2, Engineering Complex Bld. Attention: Engr. M. Sison"/>
+<span class="text-body-sm font-body-sm text-text-secondary block mt-1">Specify floor, building room assignment, and contact phone number.</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="flex items-center gap-1 text-label-md font-label-md text-on-surface mb-1">
+                    Account Charge Code
+                    <button class="text-text-secondary hover:text-on-surface" title="Charge code assigned to department for operational supplies" type="button">
+<span class="material-symbols-outlined text-[16px]">help_outline</span>
+</button>
+</label>
+<select class="w-full h-9 px-3 bg-surface-white text-body-md font-body-md rounded-[6px] border border-border-subtle focus:border-primary-container focus:ring-0 text-on-surface">
+<option selected="">COE-2024-CAPEX-0921 (Engineering Equipment Fund)</option>
+<option>COE-2024-OPEX-0412 (General Maintenance)</option>
+</select>
+<span class="text-body-sm font-body-sm text-text-secondary block mt-1">Matches approved 2024 Annual Procurement Plan (APP).</span>
+</div>
+<div>
+<label class="flex items-center gap-1 text-label-md font-label-md text-on-surface mb-1">
+                    Designated Receiver Alternate
+                    <button class="text-text-secondary hover:text-on-surface" title="Authorized individual if applicant is in lecture" type="button">
+<span class="material-symbols-outlined text-[16px]">help_outline</span>
+</button>
+</label>
+<input class="w-full h-9 px-3 bg-surface-white text-body-md font-body-md rounded-[6px] border border-border-subtle focus:border-primary-container focus:ring-0 text-on-surface" type="text" value="Engr. J. Dela Cruz (Lab Custodian)"/>
+<span class="text-body-sm font-body-sm text-text-secondary block mt-1">Must present valid CHMSU Employee ID badge upon inspection.</span>
+</div>
+</div>
+<!-- Attestation Checkbox -->
+<div class="flex items-start gap-2 pt-2">
+<input checked="" class="mt-1 w-4 h-4 rounded-[4px] border-border-subtle text-primary-container focus:ring-0 focus:ring-offset-0" id="attest" type="checkbox"/>
+<label class="text-body-sm font-body-sm text-text-secondary" for="attest">
+                  I certify that the items requested are strictly for university academic and instruction purposes in accordance with Commission on Audit (COA) circulars and Republic Act 9184 guidelines.
+                </label>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center justify-between pt-4 border-t border-border-subtle">
+<button class="px-4 py-2 bg-surface-white border border-border-subtle text-on-surface font-label-md text-label-md rounded-[4px] hover:bg-page-bg transition-colors" type="button">
+                  Save as Draft
+                </button>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-surface-white border border-border-subtle text-on-surface font-label-md text-label-md rounded-[4px] hover:bg-page-bg transition-colors" type="button">
+                    Back to Step 2
+                  </button>
+<button class="px-5 py-2 bg-primary-container text-white font-label-md text-label-md rounded-[4px] hover:bg-primary transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                    Transmit Requisition
+                  </button>
+</div>
+</div>
+</form>
+</div>
+<!-- Right Approval Chain Preview (4 cols) -->
+<div class="lg:col-span-4 space-y-4">
+<div class="bg-surface-white border border-border-subtle rounded-[6px] p-5">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-1">Standard Requisition Route</h3>
+<p class="text-body-sm font-body-sm text-text-secondary mb-4">Hierarchical sign-off required for IT and Capital Outlay requests exceeding PHP 50,000.</p>
+<div class="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-border-subtle">
+<!-- Stage 1 -->
+<div class="relative flex items-start gap-3">
+<div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-secondary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Requisition Prepared</p>
+<p class="text-body-sm font-body-sm text-text-secondary">Prof. M. Sison (Faculty)</p>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">Ready to forward</span>
+</div>
+</div>
+<!-- Stage 2 -->
+<div class="relative flex items-start gap-3">
+<div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[13px]">hourglass_top</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">1st Endorsement</p>
+<p class="text-body-sm font-body-sm text-text-secondary">Dean R. Villanueva (College Dean)</p>
+<span class="text-label-sm font-label-sm text-primary font-semibold">Immediate Next Recipient</span>
+</div>
+</div>
+<!-- Stage 3 -->
+<div class="relative flex items-start gap-3">
+<div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-surface-white border-2 border-border-subtle flex items-center justify-center text-text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Supply &amp; Property Office</p>
+<p class="text-body-sm font-body-sm text-text-secondary">Inventory &amp; Technical Verification</p>
+<span class="text-label-sm font-label-sm text-text-secondary">Pending Dean Approval</span>
+</div>
+</div>
+<!-- Stage 4 -->
+<div class="relative flex items-start gap-3">
+<div class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-surface-white border-2 border-border-subtle flex items-center justify-center text-text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">VP for Administration</p>
+<p class="text-body-sm font-body-sm text-text-secondary">Final Purchase Order Approval</p>
+<span class="text-label-sm font-label-sm text-text-secondary">Financial clearance</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-border-subtle bg-page-bg -mx-5 -mb-5 p-4 rounded-b-[6px]">
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-text-secondary">
+<span class="material-symbols-outlined text-[18px] text-status-warning">timelapse</span>
+<span>Estimated approval turnaround: <strong class="text-on-surface font-semibold">3-5 working days</strong></span>
+</div>
+</div>
+</div>
+<!-- Quick Document Support Card -->
+<div class="bg-surface-white border border-border-subtle rounded-[6px] p-5">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[20px]">assignment_turned_in</span>
+<h4 class="text-label-lg font-label-lg text-on-surface">Attached Pre-Audit Files</h4>
+</div>
+<ul class="divide-y divide-border-subtle text-body-sm font-body-sm">
+<li class="py-2 flex items-center justify-between">
+<span class="truncate pr-2">IT_Defect_Inspection_Report_LH2.pdf</span>
+<span class="text-text-secondary whitespace-nowrap">420 KB</span>
+</li>
+<li class="py-2 flex items-center justify-between">
+<span class="truncate pr-2">Canvass_Three_Quotations.pdf</span>
+<span class="text-text-secondary whitespace-nowrap">1.8 MB</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- TRACKING VIEW: MY REQUESTS & FOR MY APPROVAL -->
+<section class="bg-surface-white border border-border-subtle rounded-[6px] p-6 space-y-6" id="tracking-panel">
+<!-- Section Header with Tabs & Approver Toolbar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border-subtle pb-4">
+<div>
+<div class="flex items-center gap-4">
+<button class="text-headline-md font-headline-md text-primary border-b-2 border-primary pb-2 font-bold flex items-center gap-2" type="button">
+                  My Requests
+                  <span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed text-primary">3 active</span>
+</button>
+<button class="text-headline-md font-headline-md text-text-secondary hover:text-on-surface pb-2 border-b-2 border-transparent flex items-center gap-2" type="button">
+                  For my approval
+                  <span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant">1 urgent</span>
+</button>
+</div>
+<p class="text-body-sm font-body-sm text-text-secondary mt-1">Live status tracking, procurement timelines, and dean/supply endorsement actions.</p>
+</div>
+<!-- Approver Action Toolbar (Supply / Dean view) -->
+<div class="flex flex-wrap items-center gap-2">
+<button class="px-3.5 py-2 bg-secondary text-white font-label-md text-label-md rounded-[4px] hover:bg-secondary/90 transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+                Approve request
+              </button>
+<button class="px-3.5 py-2 bg-surface-white border border-border-subtle text-on-surface font-label-md text-label-md rounded-[4px] hover:bg-page-bg transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">reply</span>
+                Return with a note
+              </button>
+<button class="px-3.5 py-2 bg-surface-white border border-border-subtle text-on-surface font-label-md text-label-md rounded-[4px] hover:bg-page-bg transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                Download requisition slip
+              </button>
+</div>
+</div>
+<!-- Filter / Search Row -->
+<div class="flex flex-wrap items-center justify-between gap-3 text-body-sm font-body-sm">
+<div class="flex items-center gap-2">
+<span class="text-text-secondary">Filter by Status:</span>
+<select class="h-8 px-2.5 bg-surface-white text-body-sm rounded-[6px] border border-border-subtle focus:border-primary-container focus:ring-0">
+<option>All Statuses (Active &amp; Historical)</option>
+<option>In Supply Review</option>
+<option>Department Approved</option>
+<option>Completed</option>
+</select>
+</div>
+<div class="text-text-secondary">
+              Showing 1-3 of 18 total requisition documents
+            </div>
+</div>
+<!-- REQUESTS TRACKING TABLE -->
+<div class="overflow-x-auto border border-border-subtle rounded-[6px]">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-page-bg border-b border-border-subtle text-label-md font-label-md text-text-secondary">
+<th class="py-2.5 px-4 font-semibold uppercase text-[11px] tracking-wider">Request #</th>
+<th class="py-2.5 px-4 font-semibold uppercase text-[11px] tracking-wider">Item &amp; Specifications</th>
+<th class="py-2.5 px-4 font-semibold uppercase text-[11px] tracking-wider">Requested By</th>
+<th class="py-2.5 px-4 font-semibold uppercase text-[11px] tracking-wider">Date</th>
+<th class="py-2.5 px-4 font-semibold uppercase text-[11px] tracking-wider min-w-[340px]">Visual Status Timeline</th>
+<th class="py-2.5 px-4 font-semibold uppercase text-[11px] tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle text-body-md font-body-md bg-surface-white">
+<!-- ROW 1: REQ-0123 (Current Highlighted Item) -->
+<tr class="hover:bg-page-bg transition-colors bg-surface-container-low/30">
+<td class="py-3 px-4 font-bold text-primary whitespace-nowrap">
+                    REQ-0123
+                  </td>
+<td class="py-3 px-4">
+<p class="font-semibold text-on-surface">Epson EB-X51 XGA 3LCD Projector</p>
+<p class="text-body-sm font-body-sm text-text-secondary">Qty: 2 units • PHP 56,000.00</p>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<p class="text-on-surface font-medium">Prof. M. Sison</p>
+<p class="text-body-sm font-body-sm text-text-secondary">College of Engineering</p>
+</td>
+<td class="py-3 px-4 whitespace-nowrap text-body-sm text-text-secondary">
+                    Oct 03, 2024
+                  </td>
+<td class="py-3 px-4">
+<!-- TIMELINE STEPPER: [Submitted (Done)] -> [Department approved (Done)] -> [Supply review (Current)] -> [Final approval] -->
+<div class="flex items-center text-label-sm font-label-sm">
+<!-- Node 1: Submitted (Done) -->
+<div class="flex items-center">
+<div class="flex items-center justify-center w-5 h-5 rounded-full bg-secondary text-white" title="Submitted on Oct 03">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</div>
+<span class="ml-1 text-secondary font-bold hidden sm:inline">Submitted</span>
+</div>
+<div class="w-6 h-[2px] bg-secondary mx-1"></div>
+<!-- Node 2: Department approved (Done) -->
+<div class="flex items-center">
+<div class="flex items-center justify-center w-5 h-5 rounded-full bg-secondary text-white" title="Approved by Dean Villanueva on Oct 04">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</div>
+<span class="ml-1 text-secondary font-bold hidden sm:inline">Dept. approved</span>
+</div>
+<div class="w-6 h-[2px] bg-primary-container mx-1"></div>
+<!-- Node 3: Supply review (Current) -->
+<div class="flex items-center">
+<div class="flex items-center justify-center w-5 h-5 rounded-full bg-primary-container text-white animate-pulse" title="Under inspection by Supply Office">
+<span class="w-2 h-2 rounded-full bg-white"></span>
+</div>
+<span class="ml-1 text-primary-container font-bold">Supply review</span>
+</div>
+<div class="w-6 h-[2px] bg-border-subtle mx-1"></div>
+<!-- Node 4: Final approval (Pending) -->
+<div class="flex items-center">
+<div class="flex items-center justify-center w-5 h-5 rounded-full border border-border-subtle bg-white text-text-secondary" title="Pending VP Administration">
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+</div>
+<span class="ml-1 text-text-secondary hidden sm:inline">Final approval</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="px-2.5 py-1 text-label-sm font-label-sm text-primary hover:bg-page-bg rounded border border-border-subtle" type="button">
+                      Inspect
+                    </button>
+</td>
+</tr>
+<!-- ROW 2: Historical Request 1 -->
+<tr class="hover:bg-page-bg transition-colors">
+<td class="py-3 px-4 font-bold text-on-surface whitespace-nowrap">
+                    REQ-0118
+                  </td>
+<td class="py-3 px-4">
+<p class="font-semibold text-on-surface">Dell OptiPlex 7000 Tower Core i7</p>
+<p class="text-body-sm font-body-sm text-text-secondary">Qty: 5 units • PHP 245,000.00</p>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<p class="text-on-surface font-medium">Engr. R. Salazar</p>
+<p class="text-body-sm font-body-sm text-text-secondary">Computer Engineering Lab</p>
+</td>
+<td class="py-3 px-4 whitespace-nowrap text-body-sm text-text-secondary">
+                    Sep 24, 2024
+                  </td>
+<td class="py-3 px-4">
+<div class="flex items-center text-label-sm font-label-sm">
+<div class="flex items-center">
+<div class="flex items-center justify-center w-5 h-5 rounded-full bg-secondary text-white">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</div>
+<span class="ml-1 text-secondary font-bold hidden sm:inline">Submitted</span>
+</div>
+<div class="w-6 h-[2px] bg-secondary mx-1"></div>
+<div class="flex items-center">
+<div class="flex items-center justify-center w-5 h-5 rounded-full bg-secondary text-white">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</div>
+<span class="ml-1 text-secondary font-bold hidden sm:inline">Dept. approved</span>
+</div>
+<div class="w-6 h-[2px] bg-secondary mx-1"></div>
+<div class="flex items-center">
+<div class="flex items-center justify-center w-5 h-5 rounded-full bg-secondary text-white">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</div>
+<span class="ml-1 text-secondary font-bold hidden sm:inline">Supply review</span>
+</div>
+<div class="w-6 h-[2px] bg-secondary mx-1"></div>
+<div class="flex items-center">
+<div class="flex items-center justify-center w-5 h-5 rounded-full bg-secondary text-white">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</div>
+<span class="ml-1 text-secondary font-bold">Approved</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="px-2.5 py-1 text-label-sm font-label-sm text-text-secondary hover:text-on-surface hover:bg-page-bg rounded border border-border-subtle" type="button">
+                      View Slip
+                    </button>
+</td>
+</tr>
+<!-- ROW 3: Historical Request 2 -->
+<tr class="hover:bg-page-bg transition-colors">
+<td class="py-3 px-4 font-bold text-on-surface whitespace-nowrap">
+                    REQ-0104
+                  </td>
+<td class="py-3 px-4">
+<p class="font-semibold text-on-surface">Cisco Catalyst 24-Port Gigabit Switch</p>
+<p class="text-body-sm font-body-sm text-text-secondary">Qty: 1 unit • PHP 42,000.00</p>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<p class="text-on-surface font-medium">Mr. D. Alcantara</p>
+<p class="text-body-sm font-body-sm text-text-secondary">IT Network Operations</p>
+</td>
+<td class="py-3 px-4 whitespace-nowrap text-body-sm text-text-secondary">
+                    Sep 12, 2024
+                  </td>
+<td class="py-3 px-4">
+<div class="flex items-center text-label-sm font-label-sm">
+<div class="flex items-center">
+<div class="flex items-center justify-center w-5 h-5 rounded-full bg-secondary text-white">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</div>
+<span class="ml-1 text-secondary font-bold hidden sm:inline">Submitted</span>
+</div>
+<div class="w-6 h-[2px] bg-status-warning mx-1"></div>
+<div class="flex items-center">
+<div class="flex items-center justify-center w-5 h-5 rounded-full bg-[#FEF3C7] text-status-warning border border-status-warning/40">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+</div>
+<span class="ml-1 text-status-warning font-bold">Returned for Note</span>
+</div>
+<div class="w-6 h-[2px] bg-border-subtle mx-1"></div>
+<div class="flex items-center">
+<div class="flex items-center justify-center w-5 h-5 rounded-full border border-border-subtle bg-white text-text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-border-subtle"></span>
+</div>
+<span class="ml-1 text-text-secondary hidden sm:inline">Supply review</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="px-2.5 py-1 text-label-sm font-label-sm text-status-warning hover:bg-page-bg rounded border border-status-warning/30" type="button">
+                      Revise
+                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Bottom Operational Information Notice -->
+<div class="p-3 bg-page-bg border border-border-subtle rounded-[6px] flex items-center justify-between text-body-sm font-body-sm text-text-secondary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>All approved requisitions generate an immutable COA Property Custodianship Slip (PCS) upon release.</span>
+</div>
+<a class="text-primary hover:underline font-semibold text-label-sm" href="#">Download COA Form 48 Guidance →</a>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,212 @@
+---
+name: Academic Resource Ledger
+colors:
+  surface: '#f9f9ff'
+  surface-dim: '#d4dae9'
+  surface-bright: '#f9f9ff'
+  surface-container-lowest: '#ffffff'
+  surface-container-low: '#f0f3ff'
+  surface-container: '#e8eefd'
+  surface-container-high: '#e3e8f7'
+  surface-container-highest: '#dde2f2'
+  on-surface: '#161c26'
+  on-surface-variant: '#444654'
+  inverse-surface: '#2b313c'
+  inverse-on-surface: '#ecf0ff'
+  outline: '#757685'
+  outline-variant: '#c5c5d6'
+  surface-tint: '#3551d0'
+  primary: '#00279c'
+  on-primary: '#ffffff'
+  primary-container: '#1f3fbf'
+  on-primary-container: '#b0bcff'
+  inverse-primary: '#b9c3ff'
+  secondary: '#006e24'
+  on-secondary: '#ffffff'
+  secondary-container: '#84f88c'
+  on-secondary-container: '#007326'
+  tertiary: '#2f3845'
+  on-tertiary: '#ffffff'
+  tertiary-container: '#464f5c'
+  on-tertiary-container: '#b8c1d1'
+  error: '#ba1a1a'
+  on-error: '#ffffff'
+  error-container: '#ffdad6'
+  on-error-container: '#93000a'
+  primary-fixed: '#dee1ff'
+  primary-fixed-dim: '#b9c3ff'
+  on-primary-fixed: '#001258'
+  on-primary-fixed-variant: '#1236b8'
+  secondary-fixed: '#86fb8f'
+  secondary-fixed-dim: '#6ade76'
+  on-secondary-fixed: '#002106'
+  on-secondary-fixed-variant: '#005319'
+  tertiary-fixed: '#dae3f4'
+  tertiary-fixed-dim: '#bec7d7'
+  on-tertiary-fixed: '#131c28'
+  on-tertiary-fixed-variant: '#3e4755'
+  background: '#f9f9ff'
+  on-background: '#161c26'
+  surface-variant: '#dde2f2'
+  page-bg: '#F5F7FA'
+  surface-white: '#FFFFFF'
+  border-subtle: '#D9DEE7'
+  text-secondary: '#5B6472'
+  status-warning: '#B7791F'
+  status-error: '#B3261E'
+typography:
+  headline-xl:
+    fontFamily: Open Sans
+    fontSize: 24px
+    fontWeight: '700'
+    lineHeight: 32px
+    letterSpacing: -0.01em
+  headline-lg:
+    fontFamily: Open Sans
+    fontSize: 20px
+    fontWeight: '600'
+    lineHeight: 28px
+    letterSpacing: -0.005em
+  headline-md:
+    fontFamily: Open Sans
+    fontSize: 18px
+    fontWeight: '600'
+    lineHeight: 24px
+  body-lg:
+    fontFamily: Open Sans
+    fontSize: 16px
+    fontWeight: '400'
+    lineHeight: 24px
+  body-md:
+    fontFamily: Open Sans
+    fontSize: 14px
+    fontWeight: '400'
+    lineHeight: 20px
+  body-sm:
+    fontFamily: Open Sans
+    fontSize: 12px
+    fontWeight: '400'
+    lineHeight: 16px
+  label-lg:
+    fontFamily: Open Sans
+    fontSize: 14px
+    fontWeight: '600'
+    lineHeight: 20px
+  label-md:
+    fontFamily: Open Sans
+    fontSize: 12px
+    fontWeight: '600'
+    lineHeight: 16px
+  label-sm:
+    fontFamily: Open Sans
+    fontSize: 11px
+    fontWeight: '600'
+    lineHeight: 14px
+    letterSpacing: 0.02em
+rounded:
+  sm: 0.125rem
+  DEFAULT: 0.25rem
+  md: 0.375rem
+  lg: 0.5rem
+  xl: 0.75rem
+  full: 9999px
+spacing:
+  gutter: 1rem
+  gutter-desktop: 1.5rem
+  margin: 1rem
+  margin-desktop: 2rem
+  space-xs: 0.25rem
+  space-sm: 0.5rem
+  space-md: 1rem
+  space-lg: 1.5rem
+  space-xl: 2rem
+---
+
+## Brand & Style
+
+The design system embodies an institutional, trustworthy, and systematic aesthetic tailored for state university administration, inventory tracking, and IT resource allocation. It prioritizes clarity, data integrity, and operational focus over decorative flair. 
+
+The aesthetic is purely **Corporate / Modern Flat Institutional**:
+- **Structured Precision:** Crisp 1px geometric containment boundaries ensure clear division between asset catalogs, lifecycle logs, and status dashboards.
+- **Calm Authority:** Balanced contrast ratios reduce eye fatigue for university administrators and IT personnel during extended sessions.
+- **Zero Decorative Noise:** Strictly zero gradients, non-photorealistic depth, or illustrative flourishes. Functionality, legible metadata, and structured data tables take precedence.
+
+## Colors
+
+The color palette reflects the institutional authority of the university while serving utilitarian interface demands:
+
+- **Primary (`#1F3FBF`):** University Blue. Used for page titles, active navigation indicators, key actionable CTAs, selected tabs, and primary action links.
+- **Secondary (`#1E9B3C`):** University Green. Used as the institutional accent line along the top masthead, operational status tags ("In Service", "Operational"), and positive audit metrics.
+- **Neutral Background & Surfaces:** The foundational canvas is `#F5F7FA`, providing a soft contrast against `#FFFFFF` content panels, tables, and inspection sheets.
+- **Borders & Dividers:** Defined by `#D9DEE7` to establish crisp 1px structural grids without harsh delineation.
+- **Typography Colors:** Primary text is `#1F2530` (high-contrast off-black), and secondary metadata/technical tags leverage `#5B6472`.
+- **Feedback & State Accents:** In-progress or audit-pending assets use `#B7791F`, while decommissioned, missing, or critical alerts leverage `#B3261E`.
+
+## Typography
+
+Typography is clean, highly legible, and standard across all modules using **Open Sans**.
+
+- **Alignment:** Strictly left-aligned across forms, data lists, headers, and descriptions. Numeric asset quantities and financial valuations are right-aligned.
+- **Hierarchy:** 
+  - `24px` bold for section headers and module titles.
+  - `20px` semibold for modal headers and card group titles.
+  - `16px` regular for baseline body text and instructions.
+  - `14px` and `12px` for table cells, metadata keys, and microcopy.
+  - `11px` uppercase/semibold for secondary technical tags (e.g., serial numbers, MAC addresses, property custodian tags).
+
+## Layout & Spacing
+
+The layout is built for high-density administrative productivity optimized for a primary **1440px desktop viewport**:
+
+- **Layout Grid:** Fixed-sidebar navigation (260px width) combined with a fluid main container maxing out at `1440px` with 32px (`2rem`) outer margins.
+- **Section Rhythm:** Internal workspace modules and data tables utilize standard 24px (`1.5rem`) gutters between analytical cards or panel splits.
+- **Data Density:** Dense 8px (`0.5rem`) vertical padding within table rows and list items to preserve high information density on 1080p and 1440p displays. Form input blocks conform to a standard 16px vertical gap.
+
+## Elevation & Depth
+
+The design system eschews floating cards and heavy layered shadows in favor of a clean, flat architectural boundary:
+
+- **Low-Contrast Outlines:** Visual separation is achieved strictly through `1px solid #D9DEE7` borders encasing panels, data tables, and input elements.
+- **Tonal Contrast:** Panels and modals use pure `#FFFFFF` resting against the `#F5F7FA` body canvas.
+- **Shadow Elimination:** No drop shadows are permitted on standard panels, cards, or buttons. 
+- **Overlays & Modals:** Modals and dropdown menus utilize a minimal structural shadow (`0 2px 4px rgba(31, 37, 48, 0.08)`) simply to ensure figure-ground separation against complex tabular backgrounds.
+
+## Shapes
+
+The design system employs a soft, restrained corner radius that caps at **4px to 6px (`roundedness: 1`)**:
+
+- Standard inputs, buttons, and badges use a `4px` or maximum `6px` radius.
+- Large panels, modals, and data grids use a `6px` radius.
+- Circles are reserved exclusively for status indicator pips and user avatar initials.
+- No pill-shaped elements or excessive radii are allowed, sustaining the serious government/university institutional standard.
+
+## Components
+
+### Top Header Masthead
+- Features a continuous `4px` tall University Green (`#1E9B3C`) horizontal accent bar at the absolute top of the screen.
+- Header background is `#FFFFFF`, bordered below by `1px solid #D9DEE7`. Contains the institutional mark, application title, academic year indicator, and user credentials.
+
+### Buttons
+- **Primary:** Filled `#1F3FBF` background, `#FFFFFF` text, `4px` border radius, no border. Subtle hover highlight: `#162E8C`.
+- **Secondary / Neutral:** `#FFFFFF` background, `1px solid #D9DEE7`, `#1F2530` text. Hover state: `#F5F7FA` background.
+- **Destructive:** `#FFFFFF` background, `1px solid #B3261E`, `#B3261E` text. Hover: `#B3261E` background with `#FFFFFF` text.
+
+### Badges & Status Chips
+- Height: `22px` to `24px` with a `4px` radius.
+- Backgrounds are light tints of the status color paired with solid text:
+  - **Operational / Available:** Light green tint (`#E8F5E9`), `#1E9B3C` bold text.
+  - **In Maintenance / Pending:** Light amber tint (`#FEF3C7`), `#B7791F` bold text.
+  - **Damaged / Critical:** Light red tint (`#FEE2E2`), `#B3261E` bold text.
+  - **Asset Tag Badge:** `#F5F7FA` background, `1px solid #D9DEE7`, `#5B6472` monospaced or label-sm text.
+
+### Input Fields & Controls
+- **Text Inputs & Selects:** Height `36px`, `1px solid #D9DEE7` border, `4px` radius, `#FFFFFF` background. Focused state changes border color to `#1F3FBF` with zero fuzzy glow.
+- **Checkboxes & Radios:** `16px` square/circle, `1px solid #D9DEE7` border. Active state: `#1F3FBF` fill with crisp white checkmark/dot.
+
+### Data Tables & Panels
+- Panels feature a solid white background, `1px solid #D9DEE7` exterior border, and `0px` shadow.
+- Tables have `#F5F7FA` header rows with `12px` semibold `#5B6472` uppercase column titles. Alternating rows remain white; row hover features a `#F8FAFC` tint.
+
+### Iconography
+- Single-color line icons (`1.5px` stroke width, `16px` or `20px` bounding box).
+- Always rendered in `#5B6472` or matching current text color, always accompanied by plain human-readable labels.

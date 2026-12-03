@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-page-bg" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Asset Summary (Eight Indicators) - CHMSU Asset &amp; IT Resource Management System</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Font: Open Sans as specified in config -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Forms and Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d4dae9",
+            "primary-container": "#1f3fbf",
+            "primary-fixed": "#dee1ff",
+            "primary": "#00279c",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#dae3f4",
+            "surface-container-high": "#e3e8f7",
+            "on-secondary-fixed-variant": "#005319",
+            "outline-variant": "#c5c5d6",
+            "inverse-on-surface": "#ecf0ff",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#464f5c",
+            "surface-container": "#e8eefd",
+            "on-primary-fixed-variant": "#1236b8",
+            "tertiary-fixed-dim": "#bec7d7",
+            "page-bg": "#F5F7FA",
+            "error-container": "#ffdad6",
+            "secondary": "#006e24",
+            "background": "#f9f9ff",
+            "surface-tint": "#3551d0",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "on-primary-container": "#b0bcff",
+            "tertiary": "#2f3845",
+            "on-surface-variant": "#444654",
+            "on-secondary-container": "#007326",
+            "on-background": "#161c26",
+            "surface-bright": "#f9f9ff",
+            "primary-fixed-dim": "#b9c3ff",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#001258",
+            "on-tertiary-fixed": "#131c28",
+            "text-secondary": "#5B6472",
+            "surface-variant": "#dde2f2",
+            "on-surface": "#161c26",
+            "surface-container-highest": "#dde2f2",
+            "surface": "#f9f9ff",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#84f88c",
+            "status-warning": "#B7791F",
+            "surface-white": "#FFFFFF",
+            "on-tertiary-fixed-variant": "#3e4755",
+            "inverse-surface": "#2b313c",
+            "status-error": "#B3261E",
+            "surface-container-low": "#f0f3ff",
+            "on-tertiary-container": "#b8c1d1",
+            "secondary-fixed": "#86fb8f",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#6ade76",
+            "outline": "#757685",
+            "inverse-primary": "#b9c3ff",
+            "on-secondary-fixed": "#002106",
+            "border-subtle": "#D9DEE7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin-desktop": "2rem",
+            "gutter-desktop": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Open Sans"],
+            "label-sm": ["Open Sans"],
+            "headline-xl": ["Open Sans"],
+            "body-md": ["Open Sans"],
+            "body-sm": ["Open Sans"],
+            "label-lg": ["Open Sans"],
+            "headline-lg": ["Open Sans"],
+            "body-lg": ["Open Sans"],
+            "label-md": ["Open Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-xl": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Simple tooltip hover helper */
+    .tooltip-trigger:hover + .tooltip-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="h-full bg-page-bg font-body-md text-on-surface antialiased overflow-x-hidden flex flex-col">
+<!-- Top Masthead Green Accent Line (4px Institutional Green #1E9B3C) -->
+<div class="h-1 bg-secondary w-full fixed top-0 left-0 z-50"></div>
+<!-- Shared Component: TopNavBar -->
+<header class="bg-surface-white dark:bg-inverse-surface border-b border-subtle dark:border-outline fixed top-1 left-0 w-full h-16 z-40 px-space-lg flex justify-between items-center">
+<!-- Left cluster: Brand & Search -->
+<div class="flex items-center gap-space-lg flex-1">
+<div class="flex items-center gap-3">
+<!-- University Crest / Institutional Logo Mark -->
+<div class="w-9 h-9 rounded bg-surface-container-low border border-subtle flex items-center justify-center text-primary font-bold">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-inverse-on-surface leading-tight">
+            Carlos Hilado Memorial State University
+          </span>
+<span class="text-label-sm font-label-sm text-text-secondary tracking-wide">
+            ASSET &amp; IT RESOURCE MANAGEMENT SYSTEM
+          </span>
+</div>
+</div>
+<!-- Quick Search Bar (on_left) -->
+<div class="relative max-w-xs w-full ml-4 hidden lg:block">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-text-secondary text-[18px]" data-icon="search">search</span>
+<input class="w-full h-9 pl-9 pr-3 text-body-sm bg-surface-white border border-subtle rounded text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary-container" placeholder="Search tag, serial, property no..." type="text"/>
+</div>
+</div>
+<!-- Center Navigation Links (Exact from JSON) -->
+<div class="hidden md:flex items-center gap-6">
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container-low border border-subtle rounded text-label-md font-label-md text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span>Campus: Talisay</span>
+</div>
+<div class="text-text-secondary dark:text-outline-variant font-body-md text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="shield_person">shield_person</span>
+<span>View as: Admin</span>
+</div>
+</div>
+<!-- Right Actions & Profile -->
+<div class="flex items-center gap-3 ml-6">
+<button class="p-2 text-text-secondary hover:bg-page-bg rounded transition-colors duration-150 relative" title="Notifications">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-surface-white"></span>
+</button>
+<button class="p-2 text-text-secondary hover:bg-page-bg rounded transition-colors duration-150" title="Help">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-6 w-[1px] bg-subtle mx-1"></div>
+<div class="flex items-center gap-2 pl-1">
+<div class="w-8 h-8 rounded bg-primary-container text-surface-white flex items-center justify-center font-label-md text-label-md font-bold">
+          AD
+        </div>
+<div class="hidden xl:flex flex-col text-left">
+<span class="text-label-md font-label-md text-on-surface leading-tight">Admin User</span>
+<span class="text-label-sm font-label-sm text-text-secondary leading-tight">Property Office</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Shell Container (Sidebar + Fluid Content Canvas) -->
+<div class="flex pt-[68px] min-h-screen">
+<!-- Shared Component: SideNavBar (Fixed 240px / w-60) -->
+<aside class="w-60 flex flex-col justify-between h-[calc(100vh-4.25rem)] fixed top-[68px] left-0 bg-surface-white dark:bg-inverse-surface border-r border-subtle dark:border-outline z-30 overflow-y-auto">
+<div>
+<!-- Sidebar Branding Subheader -->
+<div class="p-space-md border-b border-subtle flex items-center gap-2.5 bg-page-bg">
+<span class="material-symbols-outlined text-primary text-[22px]" data-icon="domain_verification">domain_verification</span>
+<div>
+<div class="text-label-md font-label-md text-on-surface font-bold">CHMSU Asset &amp; IT</div>
+<div class="text-label-sm font-label-sm text-text-secondary leading-none">Resource Management System</div>
+</div>
+</div>
+<!-- Navigation Tabs (Exact 5 tabs from JSON) -->
+<nav class="py-2 flex flex-col gap-0.5">
+<!-- 1. Everyday tasks -->
+<a class="border-l-4 border-transparent text-text-secondary dark:text-outline-variant font-body-md px-space-md py-space-sm flex items-center gap-space-sm hover:bg-page-bg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+<span class="text-body-sm font-body-sm">Everyday tasks</span>
+</a>
+<!-- 2. Assets (Active parent container) -->
+<div class="flex flex-col">
+<a class="border-l-4 border-primary-container bg-surface-container-low dark:bg-surface-container-highest text-primary font-label-md px-space-md py-space-sm flex items-center justify-between" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-body-sm font-label-md">Assets</span>
+</div>
+<span class="material-symbols-outlined text-[16px]" data-icon="expand_more">expand_more</span>
+</a>
+<!-- Sub-tree: Asset summary is active -->
+<div class="pl-10 pr-3 py-1 flex flex-col gap-1 bg-surface-container-low/50">
+<a class="py-1.5 px-2 rounded text-body-sm font-label-md text-primary bg-surface-white border border-subtle shadow-sm flex items-center justify-between" href="#">
+<span>Asset summary</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</a>
+<a class="py-1 px-2 rounded text-body-sm text-text-secondary hover:text-on-surface hover:bg-surface-white transition-colors" href="#">
+                Physical Inventory
+              </a>
+<a class="py-1 px-2 rounded text-body-sm text-text-secondary hover:text-on-surface hover:bg-surface-white transition-colors" href="#">
+                Transfers &amp; Log
+              </a>
+<a class="py-1 px-2 rounded text-body-sm text-text-secondary hover:text-on-surface hover:bg-surface-white transition-colors" href="#">
+                Disposal Registry
+              </a>
+</div>
+</div>
+<!-- 3. IT Resources -->
+<a class="border-l-4 border-transparent text-text-secondary dark:text-outline-variant font-body-md px-space-md py-space-sm flex items-center gap-space-sm hover:bg-page-bg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="devices">devices</span>
+<span class="text-body-sm font-body-sm">IT Resources</span>
+</a>
+<!-- 4. Checking and reports -->
+<a class="border-l-4 border-transparent text-text-secondary dark:text-outline-variant font-body-md px-space-md py-space-sm flex items-center gap-space-sm hover:bg-page-bg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="text-body-sm font-body-sm">Checking and reports</span>
+</a>
+<!-- 5. Admin -->
+<a class="border-l-4 border-transparent text-text-secondary dark:text-outline-variant font-body-md px-space-md py-space-sm flex items-center gap-space-sm hover:bg-page-bg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="text-body-sm font-body-sm">Admin</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer (CTA & Metadata from JSON) -->
+<div class="p-space-md border-t border-subtle flex flex-col gap-2 bg-surface-white">
+<button class="w-full h-8 px-3 text-label-md font-label-md text-on-surface bg-surface-white border border-subtle hover:bg-page-bg rounded flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-text-secondary" data-icon="support_agent">support_agent</span>
+<span>Help &amp; Support</span>
+</button>
+<div class="flex items-center justify-between text-body-sm text-text-secondary px-1 pt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="info">info</span>
+<span class="text-label-sm font-label-sm">Sample Data Active</span>
+</div>
+<span class="text-[10px] px-1.5 py-0.5 bg-surface-container rounded border border-subtle">v2.4.0</span>
+</div>
+</div>
+</aside>
+<!-- Content Workspace Canvas (Fluid, max-1440px with 32px outer margin) -->
+<main class="ml-60 flex-1 p-space-xl max-w-[1440px] w-full mx-auto">
+<!-- Breadcrumbs & Visible Back Button -->
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2 text-body-sm text-text-secondary">
+<button class="flex items-center gap-1 text-primary hover:text-primary-container font-label-md transition-colors mr-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+<span>Back</span>
+</button>
+<span class="h-4 w-[1px] bg-subtle"></span>
+<a class="hover:text-on-surface" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-on-surface" href="#">Assets</a>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-on-surface font-label-md">Asset summary (eight indicators)</span>
+</div>
+<!-- Interactive State Preview Switcher for Quality Assurance Testing -->
+<div class="flex items-center gap-1 p-1 bg-surface-white border border-subtle rounded text-label-sm">
+<span class="px-2 text-text-secondary font-label-sm">View State:</span>
+<button class="px-2.5 py-1 rounded bg-primary-container text-surface-white font-label-sm transition-colors" id="state-btn-active" onclick="setUIState('active')">Active Data</button>
+<button class="px-2.5 py-1 rounded hover:bg-page-bg text-text-secondary font-label-sm transition-colors" id="state-btn-empty" onclick="setUIState('empty')">No results state</button>
+<button class="px-2.5 py-1 rounded hover:bg-page-bg text-text-secondary font-label-sm transition-colors" id="state-btn-error" onclick="setUIState('error')">Data check error</button>
+<button class="px-2.5 py-1 rounded hover:bg-page-bg text-text-secondary font-label-sm transition-colors" id="state-btn-loading" onclick="setUIState('loading')">Not available yet</button>
+</div>
+</div>
+<!-- Header Section: Title, Subtitle, and Administrative Actions -->
+<div class="bg-surface-white border border-subtle p-space-lg rounded mb-space-lg flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<h1 class="text-headline-xl font-headline-xl text-primary font-bold tracking-tight">Asset summary</h1>
+<span class="px-2 py-0.5 bg-[#E8F5E9] text-secondary text-label-sm font-label-sm rounded border border-[#C8E6C9] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+              SY 2024–2025 Audited
+            </span>
+</div>
+<p class="text-body-md font-body-md text-text-secondary mt-1">
+            Eight university-wide physical and IT asset indicators
+          </p>
+</div>
+<!-- Action Buttons: Export & Print -->
+<div class="flex items-center gap-3">
+<button class="h-9 px-4 bg-surface-white border border-subtle hover:bg-page-bg text-on-surface font-label-md rounded flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px] text-text-secondary" data-icon="download">download</span>
+<span>Export</span>
+</button>
+<button class="h-9 px-4 bg-surface-white border border-subtle hover:bg-page-bg text-on-surface font-label-md rounded flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px] text-text-secondary" data-icon="print">print</span>
+<span>Print</span>
+</button>
+</div>
+</div>
+<!-- Controls & Filter Toolbar (Category, Campus, As-of date) -->
+<div class="bg-surface-white border border-subtle p-space-md rounded mb-space-lg flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-4">
+<!-- Category Filter -->
+<div class="flex items-center gap-2">
+<label class="text-label-md font-label-md text-text-secondary">Category:</label>
+<select class="h-9 px-3 bg-surface-white border border-subtle rounded text-body-sm text-on-surface focus:outline-none focus:border-primary-container">
+<option selected="" value="all">All Categories</option>
+<option value="it">IT Equipment</option>
+<option value="furniture">Furniture &amp; Fixtures</option>
+<option value="lab">Laboratory Equipment</option>
+<option value="office">Office Equipment</option>
+</select>
+</div>
+<!-- Campus Filter -->
+<div class="flex items-center gap-2">
+<label class="text-label-md font-label-md text-text-secondary">Campus:</label>
+<select class="h-9 px-3 bg-surface-white border border-subtle rounded text-body-sm text-on-surface focus:outline-none focus:border-primary-container">
+<option selected="" value="all">All Campuses</option>
+<option value="talisay">Talisay Main</option>
+<option value="alijis">Alijis Campus</option>
+<option value="binalbagan">Binalbagan Campus</option>
+<option value="fortune">Fortune Towne Campus</option>
+</select>
+</div>
+<!-- As-of Date Filter -->
+<div class="flex items-center gap-2">
+<label class="text-label-md font-label-md text-text-secondary">As-of date:</label>
+<div class="relative">
+<input class="h-9 pl-3 pr-2 bg-surface-white border border-subtle rounded text-body-sm text-on-surface focus:outline-none focus:border-primary-container" type="date" value="2025-05-31"/>
+</div>
+</div>
+</div>
+<!-- Quick filter actions -->
+<div class="flex items-center gap-2">
+<button class="h-8 px-3 text-body-sm text-text-secondary hover:text-on-surface hover:underline">
+            Reset filters
+          </button>
+<button class="h-8 px-3.5 bg-primary-container hover:bg-[#162E8C] text-surface-white font-label-md rounded flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="filter_list">filter_list</span>
+<span>Apply filters</span>
+</button>
+</div>
+</div>
+<!-- Callout Banner: Notice regarding unassigned room assets -->
+<div class="bg-[#FEF3C7] border border-[#FDE68A] p-3.5 rounded mb-space-lg flex items-center justify-between" id="notice-banner">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-status-warning" data-icon="warning">warning</span>
+<div class="text-body-md text-on-surface">
+<strong class="font-label-md text-status-warning">Notice:</strong> 190 assets have no room recorded. 
+            <a class="text-primary hover:underline font-label-md ml-1 inline-flex items-center" href="#data-check">
+              See Data check
+              <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<button class="text-status-warning hover:text-on-surface" onclick="document.getElementById('notice-banner').style.display='none'" title="Dismiss notice">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<!-- State: Error Alert (Hidden by default, activated via switcher) -->
+<div class="hidden bg-[#FEE2E2] border border-[#FCA5A5] p-4 rounded mb-space-lg flex items-start gap-3" id="state-error-alert">
+<span class="material-symbols-outlined text-status-error" data-icon="error">error</span>
+<div>
+<div class="text-label-md font-bold text-status-error">Data check error detected in ledger sync</div>
+<p class="text-body-sm text-on-surface mt-0.5">3 discrepancy logs require reconciliation between physical count and Government Accounting Manual (GAM) registry.</p>
+</div>
+</div>
+<!-- State: Empty Container (Hidden by default) -->
+<div class="hidden bg-surface-white border border-subtle p-12 rounded text-center my-6" id="state-empty-view">
+<span class="material-symbols-outlined text-text-secondary text-5xl mb-2" data-icon="search_off">search_off</span>
+<h3 class="text-headline-md font-headline-md text-on-surface">No assets found for the selected criteria</h3>
+<p class="text-body-md text-text-secondary max-w-md mx-auto mt-1 mb-4">Try clearing category filters or selecting a different campus location to view metrics.</p>
+<button class="h-9 px-4 bg-primary-container text-surface-white font-label-md rounded inline-flex items-center gap-2" onclick="setUIState('active')">
+<span>Reset All Filters</span>
+</button>
+</div>
+<!-- Indicator Cards Canvas Container -->
+<div class="flex flex-col gap-space-lg" id="indicators-grid">
+<!-- Top Row: Metric Cards 1 & 2 (Key Aggregate Indicators) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Card 1: Total assets -->
+<div class="bg-surface-white border border-subtle rounded p-space-lg flex flex-col justify-between relative">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="text-label-lg font-label-lg text-text-secondary font-semibold">1. Total assets</span>
+<!-- Tooltip Trigger -->
+<div class="relative inline-block group">
+<span class="material-symbols-outlined text-[18px] text-text-secondary cursor-pointer hover:text-primary transition-colors" data-icon="help">help</span>
+<div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-150 absolute left-6 -top-2 w-56 p-2 bg-inverse-surface text-inverse-on-surface text-body-sm rounded z-20 shadow-sm">
+                    Verified physical inventory across 4 campuses
+                  </div>
+</div>
+</div>
+<!-- Checked Green Badge -->
+<span class="px-2 py-0.5 bg-[#E8F5E9] text-secondary text-label-sm font-label-sm rounded flex items-center gap-1 border border-[#C8E6C9]">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                Checked
+              </span>
+</div>
+<div class="my-3">
+<div class="text-[34px] leading-tight font-bold text-primary tracking-tight">4,862</div>
+<div class="text-body-sm text-text-secondary mt-1 flex items-center gap-2">
+<span class="inline-flex items-center text-secondary font-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="arrow_upward">arrow_upward</span> +318
+                </span>
+<span>items added this fiscal year</span>
+</div>
+</div>
+<div class="pt-3 border-t border-subtle flex items-center justify-between text-body-sm text-text-secondary">
+<span>Audited Campus Locations: <strong>4 of 4</strong></span>
+<a class="text-primary hover:underline font-label-md flex items-center" href="#">
+                View catalog <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Card 2: Total value -->
+<div class="bg-surface-white border border-subtle rounded p-space-lg flex flex-col justify-between relative">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="text-label-lg font-label-lg text-text-secondary font-semibold">2. Total value</span>
+<!-- Tooltip Trigger -->
+<div class="relative inline-block group">
+<span class="material-symbols-outlined text-[18px] text-text-secondary cursor-pointer hover:text-primary transition-colors" data-icon="help">help</span>
+<div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-150 absolute left-6 -top-2 w-56 p-2 bg-inverse-surface text-inverse-on-surface text-body-sm rounded z-20 shadow-sm">
+                    Acquisition book value before depreciation
+                  </div>
+</div>
+</div>
+<!-- Checked Green Badge -->
+<span class="px-2 py-0.5 bg-[#E8F5E9] text-secondary text-label-sm font-label-sm rounded flex items-center gap-1 border border-[#C8E6C9]">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                Checked
+              </span>
+</div>
+<div class="my-3">
+<div class="text-[30px] leading-tight font-bold text-on-surface tracking-tight">
+<span class="text-text-secondary font-semibold text-headline-xl">PHP</span> 187,430,615.00
+              </div>
+<div class="text-body-sm text-text-secondary mt-1 flex items-center gap-2">
+<span>Insured replacement assessment: <strong>PHP 204.2M</strong></span>
+</div>
+</div>
+<div class="pt-3 border-t border-subtle flex items-center justify-between text-body-sm text-text-secondary">
+<span>Financial Ledger: <strong>FY2024-Q4</strong></span>
+<a class="text-primary hover:underline font-label-md flex items-center" href="#">
+                Financial reports <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Middle Section: Breakdown Cards 3 & 4 (Bar Visualizations) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Card 3: Assets by category -->
+<div class="bg-surface-white border border-subtle rounded p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<h3 class="text-label-lg font-label-lg text-text-secondary font-semibold">3. Assets by category</h3>
+<div class="relative inline-block group">
+<span class="material-symbols-outlined text-[18px] text-text-secondary cursor-pointer hover:text-primary" data-icon="help">help</span>
+<div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-150 absolute left-6 -top-2 w-56 p-2 bg-inverse-surface text-inverse-on-surface text-body-sm rounded z-20 shadow-sm">
+                      Distribution across major physical equipment asset classifications
+                    </div>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-[#E8F5E9] text-secondary text-label-sm font-label-sm rounded flex items-center gap-1 border border-[#C8E6C9]">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                  Checked
+                </span>
+</div>
+<!-- Bar Distribution Representation -->
+<div class="space-y-2.5">
+<!-- 1. Furniture & Fixtures: 1,284 (26.4%) -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="font-medium text-on-surface">Furniture &amp; Fixtures</span>
+<span class="font-semibold text-primary">1,284 <span class="text-text-secondary font-normal">(26.4%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-2 overflow-hidden">
+<div class="bg-primary-container h-full rounded-sm" style="width: 26.4%;"></div>
+</div>
+</div>
+<!-- 2. IT Equipment: 1,096 (22.5%) -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="font-medium text-on-surface">IT Equipment</span>
+<span class="font-semibold text-primary">1,096 <span class="text-text-secondary font-normal">(22.5%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-2 overflow-hidden">
+<div class="bg-primary h-full rounded-sm" style="width: 22.5%;"></div>
+</div>
+</div>
+<!-- 3. Laboratory Equipment: 742 (15.3%) -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="font-medium text-on-surface">Laboratory Equipment</span>
+<span class="font-semibold text-primary">742 <span class="text-text-secondary font-normal">(15.3%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-sm" style="width: 15.3%;"></div>
+</div>
+</div>
+<!-- 4. Office Equipment: 538 (11.1%) -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="font-medium text-on-surface">Office Equipment</span>
+<span class="font-semibold text-primary">538 <span class="text-text-secondary font-normal">(11.1%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-2 overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-sm" style="width: 11.1%;"></div>
+</div>
+</div>
+<!-- 5. Audio-Visual: 417 (8.6%) -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="font-medium text-on-surface">Audio-Visual</span>
+<span class="font-semibold text-primary">417 <span class="text-text-secondary font-normal">(8.6%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-2 overflow-hidden">
+<div class="bg-outline h-full rounded-sm" style="width: 8.6%;"></div>
+</div>
+</div>
+<!-- 6. Sports: 306 (6.3%) -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="font-medium text-on-surface">Sports</span>
+<span class="font-semibold text-primary">306 <span class="text-text-secondary font-normal">(6.3%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-2 overflow-hidden">
+<div class="bg-outline-variant h-full rounded-sm" style="width: 6.3%;"></div>
+</div>
+</div>
+<!-- 7. Vehicles: 24 (0.5%) -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="font-medium text-on-surface">Vehicles</span>
+<span class="font-semibold text-primary">24 <span class="text-text-secondary font-normal">(0.5%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-2 overflow-hidden">
+<div class="bg-status-warning h-full rounded-sm" style="width: 4%;"></div>
+</div>
+</div>
+<!-- 8. Others: 455 (9.3%) -->
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="font-medium text-on-surface">Others</span>
+<span class="font-semibold text-primary">455 <span class="text-text-secondary font-normal">(9.3%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-2 overflow-hidden">
+<div class="bg-surface-dim h-full rounded-sm" style="width: 9.3%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-subtle flex items-center justify-between text-body-sm text-text-secondary">
+<span>Classified Groups: <strong>8 Distinct Codes</strong></span>
+<span class="text-label-sm text-secondary font-semibold">Total: 4,862 units</span>
+</div>
+</div>
+<!-- Card 4: Assets by campus -->
+<div class="bg-surface-white border border-subtle rounded p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<h3 class="text-label-lg font-label-lg text-text-secondary font-semibold">4. Assets by campus</h3>
+<div class="relative inline-block group">
+<span class="material-symbols-outlined text-[18px] text-text-secondary cursor-pointer hover:text-primary" data-icon="help">help</span>
+<div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-150 absolute left-6 -top-2 w-56 p-2 bg-inverse-surface text-inverse-on-surface text-body-sm rounded z-20 shadow-sm">
+                      Campus geographical distribution of equipment and accountable items
+                    </div>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-[#E8F5E9] text-secondary text-label-sm font-label-sm rounded flex items-center gap-1 border border-[#C8E6C9]">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                  Checked
+                </span>
+</div>
+<!-- Campus Breakdown -->
+<div class="space-y-4 pt-1">
+<!-- 1. Talisay Main: 1,934 -->
+<div>
+<div class="flex justify-between items-baseline text-body-sm mb-1.5">
+<div>
+<span class="font-bold text-on-surface">Talisay Main Campus</span>
+<span class="text-text-secondary text-body-sm block text-xs">Administrative Hub, Main Engineering &amp; Education</span>
+</div>
+<div class="text-right">
+<span class="font-bold text-headline-md text-primary">1,934</span>
+<span class="text-text-secondary text-xs block">39.8% share</span>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-3 overflow-hidden">
+<div class="bg-primary-container h-full rounded-sm" style="width: 39.8%;"></div>
+</div>
+</div>
+<!-- 2. Alijis: 1,418 -->
+<div>
+<div class="flex justify-between items-baseline text-body-sm mb-1.5">
+<div>
+<span class="font-bold text-on-surface">Alijis Campus</span>
+<span class="text-text-secondary text-body-sm block text-xs">College of Industrial Tech &amp; Computer Studies</span>
+</div>
+<div class="text-right">
+<span class="font-bold text-headline-md text-primary">1,418</span>
+<span class="text-text-secondary text-xs block">29.2% share</span>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-3 overflow-hidden">
+<div class="bg-secondary h-full rounded-sm" style="width: 29.2%;"></div>
+</div>
+</div>
+<!-- 3. Binalbagan: 862 -->
+<div>
+<div class="flex justify-between items-baseline text-body-sm mb-1.5">
+<div>
+<span class="font-bold text-on-surface">Binalbagan Campus</span>
+<span class="text-text-secondary text-body-sm block text-xs">Fisheries, Agriculture &amp; Sciences Wing</span>
+</div>
+<div class="text-right">
+<span class="font-bold text-headline-md text-primary">862</span>
+<span class="text-text-secondary text-xs block">17.7% share</span>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-3 overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-sm" style="width: 17.7%;"></div>
+</div>
+</div>
+<!-- 4. Fortune Towne: 648 -->
+<div>
+<div class="flex justify-between items-baseline text-body-sm mb-1.5">
+<div>
+<span class="font-bold text-on-surface">Fortune Towne Campus</span>
+<span class="text-text-secondary text-body-sm block text-xs">Business Management &amp; Public Administration</span>
+</div>
+<div class="text-right">
+<span class="font-bold text-headline-md text-primary">648</span>
+<span class="text-text-secondary text-xs block">13.3% share</span>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-sm h-3 overflow-hidden">
+<div class="bg-outline h-full rounded-sm" style="width: 13.3%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-subtle flex items-center justify-between text-body-sm text-text-secondary">
+<span>Highest Concentration: <strong>Talisay Campus</strong></span>
+<a class="text-primary hover:underline font-label-md flex items-center" href="#">
+                Campus transfers <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Middle Row: Cards 5 & 6 (Operational & Service Status Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Card 5: Under repair -->
+<div class="bg-surface-white border border-subtle rounded p-space-lg flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="text-label-lg font-label-lg text-text-secondary font-semibold">5. Under repair</span>
+<div class="relative inline-block group">
+<span class="material-symbols-outlined text-[18px] text-text-secondary cursor-pointer hover:text-primary" data-icon="help">help</span>
+<div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-150 absolute left-6 -top-2 w-56 p-2 bg-inverse-surface text-inverse-on-surface text-body-sm rounded z-20 shadow-sm">
+                    Items currently in repair queue
+                  </div>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-[#FEF3C7] text-status-warning text-label-sm font-label-sm rounded flex items-center gap-1 border border-[#FDE68A]">
+<span class="material-symbols-outlined text-[14px]" data-icon="build">build</span>
+                Maintenance Queue
+              </span>
+</div>
+<div class="my-3">
+<div class="text-[32px] leading-tight font-bold text-status-warning tracking-tight">63</div>
+<p class="text-body-sm text-text-secondary mt-1">
+                39 IT peripherals • 18 laboratory devices • 6 air conditioning units
+              </p>
+</div>
+<div class="pt-3 border-t border-subtle flex items-center justify-between text-body-sm text-text-secondary">
+<span>Avg Turnaround: <strong>14.2 days</strong></span>
+<a class="text-primary hover:underline font-label-md flex items-center" href="#">
+                Open work orders <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Card 6: Fully depreciated -->
+<div class="bg-surface-white border border-subtle rounded p-space-lg flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="text-label-lg font-label-lg text-text-secondary font-semibold">6. Fully depreciated (value used up)</span>
+<div class="relative inline-block group">
+<span class="material-symbols-outlined text-[18px] text-text-secondary cursor-pointer hover:text-primary" data-icon="help">help</span>
+<div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-150 absolute left-6 -top-2 w-56 p-2 bg-inverse-surface text-inverse-on-surface text-body-sm rounded z-20 shadow-sm">
+                    Items older than service life but still usable
+                  </div>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-label-sm font-label-sm rounded flex items-center gap-1 border border-subtle">
+<span class="material-symbols-outlined text-[14px]" data-icon="hourglass_empty">hourglass_empty</span>
+                Zero Book Value
+              </span>
+</div>
+<div class="my-3">
+<div class="text-[32px] leading-tight font-bold text-on-surface tracking-tight">1,057</div>
+<p class="text-body-sm text-text-secondary mt-1">
+                21.7% of physical fleet still performing service under nominal operation
+              </p>
+</div>
+<div class="pt-3 border-t border-subtle flex items-center justify-between text-body-sm text-text-secondary">
+<span>Recommended Appraisal: <strong>412 items</strong></span>
+<a class="text-primary hover:underline font-label-md flex items-center" href="#">
+                Audit schedule <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Cards 7 & 8 with Dense 5-Row Data Tables -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-space-lg">
+<!-- Card 7: Nearing end of life (180 days or less left) with 5-row table -->
+<div class="bg-surface-white border border-subtle rounded p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<h3 class="text-label-lg font-label-lg text-text-secondary font-semibold">7. Nearing end of life (180 days or less left)</h3>
+<div class="relative inline-block group">
+<span class="material-symbols-outlined text-[18px] text-text-secondary cursor-pointer hover:text-primary" data-icon="help">help</span>
+<div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-150 absolute left-6 -top-2 w-56 p-2 bg-inverse-surface text-inverse-on-surface text-body-sm rounded z-20 shadow-sm">
+                      Assets reaching theoretical useful lifespan according to COA guidelines
+                    </div>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-[#FEF3C7] text-status-warning text-label-sm font-label-sm rounded flex items-center gap-1 border border-[#FDE68A]">
+<span class="material-symbols-outlined text-[14px]" data-icon="pending">pending</span>
+                  148 pending
+                </span>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span class="text-headline-xl font-bold text-on-surface">148</span>
+<span class="text-body-sm text-text-secondary">require lifecycle evaluation</span>
+</div>
+<!-- Compact 5-Row Data Table -->
+<div class="border border-subtle rounded overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-page-bg border-b border-subtle">
+<th class="py-2 px-3 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Asset Tag</th>
+<th class="py-2 px-3 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Item Name</th>
+<th class="py-2 px-3 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Campus</th>
+<th class="py-2 px-3 text-[11px] font-semibold text-text-secondary uppercase tracking-wider text-right">Remaining Days</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-subtle text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors">
+<td class="py-2 px-3 font-mono text-xs text-primary font-medium">CHMSU-2020-0912</td>
+<td class="py-2 px-3 text-on-surface">HP ProDesk 400 G6 Core i5</td>
+<td class="py-2 px-3 text-text-secondary">Talisay Main</td>
+<td class="py-2 px-3 text-right">
+<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-[#FEE2E2] text-status-error">14 days</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors">
+<td class="py-2 px-3 font-mono text-xs text-primary font-medium">CHMSU-2019-1403</td>
+<td class="py-2 px-3 text-on-surface">Epson EB-X05 3LCD Projector</td>
+<td class="py-2 px-3 text-text-secondary">Alijis</td>
+<td class="py-2 px-3 text-right">
+<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-[#FEE2E2] text-status-error">28 days</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors">
+<td class="py-2 px-3 font-mono text-xs text-primary font-medium">CHMSU-2020-2219</td>
+<td class="py-2 px-3 text-on-surface">Carrier Inverter Split AC 2.5HP</td>
+<td class="py-2 px-3 text-text-secondary">Fortune Towne</td>
+<td class="py-2 px-3 text-right">
+<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-[#FEF3C7] text-status-warning">64 days</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors">
+<td class="py-2 px-3 font-mono text-xs text-primary font-medium">CHMSU-2019-0544</td>
+<td class="py-2 px-3 text-on-surface">Centrifuge Biofuge Heraeus Lab</td>
+<td class="py-2 px-3 text-text-secondary">Binalbagan</td>
+<td class="py-2 px-3 text-right">
+<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-[#FEF3C7] text-status-warning">112 days</span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors">
+<td class="py-2 px-3 font-mono text-xs text-primary font-medium">CHMSU-2020-3301</td>
+<td class="py-2 px-3 text-on-surface">Cisco Catalyst 2960-X Switch</td>
+<td class="py-2 px-3 text-text-secondary">Talisay Main</td>
+<td class="py-2 px-3 text-right">
+<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container text-on-surface-variant">165 days</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-subtle flex items-center justify-between text-body-sm text-text-secondary">
+<span>Showing top 5 of 148 items</span>
+<a class="text-primary hover:underline font-label-md flex items-center" href="#">
+                Review replacement plan <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Card 8: Recently retired (last 90 days) with 5-row table -->
+<div class="bg-surface-white border border-subtle rounded p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<h3 class="text-label-lg font-label-lg text-text-secondary font-semibold">8. Recently retired (last 90 days)</h3>
+<div class="relative inline-block group">
+<span class="material-symbols-outlined text-[18px] text-text-secondary cursor-pointer hover:text-primary" data-icon="help">help</span>
+<div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-150 absolute left-6 -top-2 w-56 p-2 bg-inverse-surface text-inverse-on-surface text-body-sm rounded z-20 shadow-sm">
+                      Official condemned or disposed items cleared from physical custodian accounts
+                    </div>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-[#E8F5E9] text-secondary text-label-sm font-label-sm rounded flex items-center gap-1 border border-[#C8E6C9]">
+<span class="material-symbols-outlined text-[14px]" data-icon="archive">archive</span>
+                  22 verified
+                </span>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span class="text-headline-xl font-bold text-on-surface">22</span>
+<span class="text-body-sm text-text-secondary">cleared from university accounts</span>
+</div>
+<!-- Compact 5-Row Data Table -->
+<div class="border border-subtle rounded overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-page-bg border-b border-subtle">
+<th class="py-2 px-3 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Asset Tag</th>
+<th class="py-2 px-3 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Item Name</th>
+<th class="py-2 px-3 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Retirement Method</th>
+<th class="py-2 px-3 text-[11px] font-semibold text-text-secondary uppercase tracking-wider text-right">Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-subtle text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors">
+<td class="py-2 px-3 font-mono text-xs text-primary font-medium">CHMSU-2016-0129</td>
+<td class="py-2 px-3 text-on-surface">Toyota HiAce Commuter Van</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-[#E8F5E9] text-secondary border border-[#C8E6C9]">
+<span class="material-symbols-outlined text-[12px]" data-icon="gavel">gavel</span> Public Auction (Sale)
+                        </span>
+</td>
+<td class="py-2 px-3 text-right text-text-secondary text-xs">May 14, 2025</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors">
+<td class="py-2 px-3 font-mono text-xs text-primary font-medium">CHMSU-2017-0883</td>
+<td class="py-2 px-3 text-on-surface">Dell PowerEdge R720 Server</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FEF3C7] text-status-warning border border-[#FDE68A]">
+<span class="material-symbols-outlined text-[12px]" data-icon="recycling">recycling</span> E-waste Certified
+                        </span>
+</td>
+<td class="py-2 px-3 text-right text-text-secondary text-xs">Apr 29, 2025</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors">
+<td class="py-2 px-3 font-mono text-xs text-primary font-medium">CHMSU-2018-4410</td>
+<td class="py-2 px-3 text-on-surface">Student Armchairs (Set of 45)</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-primary border border-subtle">
+<span class="material-symbols-outlined text-[12px]" data-icon="volunteer_activism">volunteer_activism</span> DepEd Donation
+                        </span>
+</td>
+<td class="py-2 px-3 text-right text-text-secondary text-xs">Apr 18, 2025</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors">
+<td class="py-2 px-3 font-mono text-xs text-primary font-medium">CHMSU-2016-1932</td>
+<td class="py-2 px-3 text-on-surface">Ricoh Aficio MP 2001L Copier</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FEF3C7] text-status-warning border border-[#FDE68A]">
+<span class="material-symbols-outlined text-[12px]" data-icon="recycling">recycling</span> E-waste Certified
+                        </span>
+</td>
+<td class="py-2 px-3 text-right text-text-secondary text-xs">Mar 27, 2025</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-[#F8FAFC] transition-colors">
+<td class="py-2 px-3 font-mono text-xs text-primary font-medium">CHMSU-2015-0210</td>
+<td class="py-2 px-3 text-on-surface">Laboratory Spectrophotometer</td>
+<td class="py-2 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-[#E8F5E9] text-secondary border border-[#C8E6C9]">
+<span class="material-symbols-outlined text-[12px]" data-icon="gavel">gavel</span> Public Auction (Sale)
+                        </span>
+</td>
+<td class="py-2 px-3 text-right text-text-secondary text-xs">Mar 08, 2025</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-subtle flex items-center justify-between text-body-sm text-text-secondary">
+<span>Showing top 5 of 22 items</span>
+<a class="text-primary hover:underline font-label-md flex items-center" href="#">
+                Disposal Certificates <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Institutional Sign-off and Data Integrity Verification Panel -->
+<div class="mt-space-lg bg-surface-white border border-subtle p-space-md rounded flex flex-col md:flex-row items-center justify-between gap-4 text-body-sm text-text-secondary" id="data-check">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-[#E8F5E9] text-secondary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified">verified</span>
+</div>
+<div>
+<span class="text-on-surface font-label-md">Audit Integrity Verification:</span>
+<span>All indicators conform to Commission on Audit (COA) Circular No. 2020-006 &amp; GAM Vol. 1.</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs font-mono">
+<span>BATCH-ID: CHMSU-AUD-8821B</span>
+<span class="h-3 w-[1px] bg-subtle"></span>
+<span>LAST SYNC: Today 08:30 AM</span>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interactions Script for State Preview Switcher -->
+<script>
+    function setUIState(state) {
+      const grid = document.getElementById('indicators-grid');
+      const emptyView = document.getElementById('state-empty-view');
+      const errorAlert = document.getElementById('state-error-alert');
+      const banner = document.getElementById('notice-banner');
+
+      // Reset button styles
+      ['active', 'empty', 'error', 'loading'].forEach(s => {
+        const btn = document.getElementById(`state-btn-${s}`);
+        if(btn) {
+          btn.className = "px-2.5 py-1 rounded text-text-secondary hover:bg-page-bg font-label-sm transition-colors";
+        }
+      });
+
+      const activeBtn = document.getElementById(`state-btn-${state}`);
+      if(activeBtn) {
+        activeBtn.className = "px-2.5 py-1 rounded bg-primary-container text-surface-white font-label-sm transition-colors";
+      }
+
+      if (state === 'active') {
+        grid.style.display = 'flex';
+        emptyView.style.display = 'none';
+        errorAlert.style.display = 'none';
+        banner.style.display = 'flex';
+      } else if (state === 'empty') {
+        grid.style.display = 'none';
+        emptyView.style.display = 'block';
+        errorAlert.style.display = 'none';
+        banner.style.display = 'none';
+      } else if (state === 'error') {
+        grid.style.display = 'flex';
+        emptyView.style.display = 'none';
+        errorAlert.style.display = 'flex';
+        banner.style.display = 'flex';
+      } else if (state === 'loading') {
+        grid.style.display = 'none';
+        emptyView.style.display = 'block';
+        emptyView.innerHTML = `
+          <div class="py-8 flex flex-col items-center">
+            <span class="material-symbols-outlined text-primary text-4xl animate-spin" data-icon="progress_activity">progress_activity</span>
+            <div class="mt-3 text-label-md font-semibold text-on-surface">Compiling Indicator Telemetry...</div>
+            <div class="text-body-sm text-text-secondary">Querying assets across 4 campuses. This will take a moment.</div>
+          </div>
+        `;
+        errorAlert.style.display = 'none';
+      }
+    }
+  </script>
+</body></html>

@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-page-bg" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Carlos Hilado Memorial State University - Asset &amp; IT Resource Management System</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Open Sans Font -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d4dae9",
+            "primary-container": "#1f3fbf",
+            "primary-fixed": "#dee1ff",
+            "primary": "#00279c",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#dae3f4",
+            "surface-container-high": "#e3e8f7",
+            "on-secondary-fixed-variant": "#005319",
+            "outline-variant": "#c5c5d6",
+            "inverse-on-surface": "#ecf0ff",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#464f5c",
+            "surface-container": "#e8eefd",
+            "on-primary-fixed-variant": "#1236b8",
+            "tertiary-fixed-dim": "#bec7d7",
+            "page-bg": "#F5F7FA",
+            "error-container": "#ffdad6",
+            "secondary": "#006e24",
+            "background": "#f9f9ff",
+            "surface-tint": "#3551d0",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "on-primary-container": "#b0bcff",
+            "tertiary": "#2f3845",
+            "on-surface-variant": "#444654",
+            "on-secondary-container": "#007326",
+            "on-background": "#161c26",
+            "surface-bright": "#f9f9ff",
+            "primary-fixed-dim": "#b9c3ff",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#001258",
+            "on-tertiary-fixed": "#131c28",
+            "text-secondary": "#5B6472",
+            "surface-variant": "#dde2f2",
+            "on-surface": "#161c26",
+            "surface-container-highest": "#dde2f2",
+            "surface": "#f9f9ff",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#84f88c",
+            "status-warning": "#B7791F",
+            "surface-white": "#FFFFFF",
+            "on-tertiary-fixed-variant": "#3e4755",
+            "inverse-surface": "#2b313c",
+            "status-error": "#B3261E",
+            "surface-container-low": "#f0f3ff",
+            "on-tertiary-container": "#b8c1d1",
+            "secondary-fixed": "#86fb8f",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#6ade76",
+            "outline": "#757685",
+            "inverse-primary": "#b9c3ff",
+            "on-secondary-fixed": "#002106",
+            "border-subtle": "#D9DEE7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.375rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin-desktop": "2rem",
+            "gutter-desktop": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Open Sans"],
+            "label-sm": ["Open Sans"],
+            "headline-xl": ["Open Sans"],
+            "body-md": ["Open Sans"],
+            "body-sm": ["Open Sans"],
+            "label-lg": ["Open Sans"],
+            "headline-lg": ["Open Sans"],
+            "body-lg": ["Open Sans"],
+            "label-md": ["Open Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-xl": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F5F7FA;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #c5c5d6;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col font-body-md text-on-surface bg-page-bg antialiased selection:bg-primary-container selection:text-white">
+<!-- TOP HEADER MASTHEAD (Shared Component: TopNavBar with Institutional Green Accent) -->
+<header class="w-full bg-surface-white dark:bg-inverse-surface border-t-4 border-t-secondary border-b border-subtle dark:border-outline z-30 flex-shrink-0">
+<div class="flex justify-between items-center w-full px-space-lg h-16">
+<!-- Left: Logo & Institutional Identity & Search -->
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center border border-border-subtle text-secondary font-bold">
+<span class="material-symbols-outlined text-secondary" style="font-size: 22px;">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">Carlos Hilado Memorial State University</span>
+<span class="text-body-sm font-body-sm text-text-secondary">Asset &amp; IT Resource Management System</span>
+</div>
+</div>
+<div class="hidden lg:block h-6 w-px bg-border-subtle mx-1"></div>
+<!-- Global Search Bar (on_left per Shared Component) -->
+<div class="relative w-80 hidden md:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-text-secondary">
+<span class="material-symbols-outlined">search</span>
+</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-page-bg border border-border-subtle rounded-xl text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary-container focus:bg-surface-white" placeholder="Search system records, assets, serials..." type="text"/>
+</div>
+</div>
+<!-- Right: Navigation Links, Trailing Actions & User Profile -->
+<div class="flex items-center gap-space-md">
+<!-- Campus and View Switchers -->
+<div class="hidden xl:flex items-center gap-space-sm bg-page-bg py-1 px-2.5 rounded-xl border border-border-subtle text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-secondary" style="font-size: 16px;">location_on</span>
+<span class="text-text-secondary">Campus:</span>
+<span class="font-label-md text-on-surface">Talisay</span>
+</div>
+<div class="hidden xl:flex items-center gap-space-sm bg-page-bg py-1 px-2.5 rounded-xl border border-border-subtle text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-primary" style="font-size: 16px;">verified_user</span>
+<span class="text-text-secondary">View as:</span>
+<span class="font-label-md text-on-surface">Admin</span>
+</div>
+<!-- Trailing Icon Actions -->
+<div class="flex items-center gap-1">
+<button aria-label="Notifications" class="p-2 text-text-secondary hover:bg-page-bg rounded-xl transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-status-error rounded-full ring-2 ring-surface-white"></span>
+</button>
+<button aria-label="Help" class="p-2 text-text-secondary hover:bg-page-bg rounded-xl transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="h-6 w-px bg-border-subtle"></div>
+<!-- Profile / Admin Identity -->
+<div class="flex items-center gap-space-sm pl-1">
+<img alt="Administrator user profile avatar" class="w-8 h-8 rounded-full border border-border-subtle object-cover" data-alt="Close-up professional headshot portrait of a university administrative officer in formal institutional attire against an understated neutral academic background in natural daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFE2XSrT8_HTp5FhrIJyRIclGaV5MWOkfCoWF886mPqkNH6xzPVMeHK94zOLswN9RbZu8ueWmyYbCKSbtDHTMNZ1R7CxYfA6QJ53cVdAIVQWDAyRnxd8xU8S3LKFcLE6f69K-lXY10L80WL5QeyMs3f-ViNz2hm04cT-Lq4Ooa-bYMDCRy8oNOObpq-GWTQWrLV5ITKWGZtkqmTgPyJvSzB8AVw64OhC6ejmixVYF4zqxzEz0BGz6iAg"/>
+<div class="hidden sm:flex flex-col text-left">
+<span class="text-label-md font-label-md text-on-surface leading-tight">Engr. D. Santos</span>
+<span class="text-body-sm font-body-sm text-text-secondary text-[10px]">Property Custodian Unit</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- BODY WRAPPER: SIDEBAR + MAIN CANVAS -->
+<div class="flex flex-1 overflow-hidden relative">
+<!-- FIXED 240px SIDEBAR (Shared Component: SideNavBar) -->
+<aside class="w-60 flex-shrink-0 flex flex-col justify-between h-[calc(100vh-4rem)] bg-surface-white dark:bg-inverse-surface border-r border-subtle dark:border-outline z-20">
+<!-- Upper Navigation Section -->
+<div class="flex flex-col">
+<!-- Subheader Unit Info -->
+<div class="p-4 border-b border-border-subtle">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-surface-container flex items-center justify-center text-primary-container border border-border-subtle">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<div class="text-label-lg font-label-lg text-on-surface leading-snug">CHMSU Asset &amp; IT</div>
+<div class="text-body-sm font-body-sm text-text-secondary text-[11px]">Resource Management System</div>
+</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="py-2 flex flex-col gap-0.5">
+<!-- Everyday tasks -->
+<a class="border-l-4 border-transparent text-text-secondary hover:bg-page-bg hover:text-on-surface font-body-md px-space-md py-2.5 flex items-center gap-space-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="text-body-md font-body-md">Everyday tasks</span>
+</a>
+<!-- Assets (ACTIVE ITEM) -->
+<div class="flex flex-col">
+<a class="border-l-4 border-primary-container bg-surface-container-low text-primary font-label-md px-space-md py-2.5 flex items-center justify-between transition-colors duration-150" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+<span class="text-label-md font-label-md">Assets</span>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-size: 16px;">expand_more</span>
+</a>
+<!-- Sub-links strictly for Assets -->
+<div class="pl-10 pr-3 py-1 flex flex-col gap-1 bg-surface-container-low/40 border-b border-border-subtle/50">
+<a class="text-primary font-label-md py-1 flex items-center justify-between text-label-sm" href="#">
+<span>All assets</span>
+<span class="text-[10px] bg-primary text-white font-bold px-1.5 py-0.2 rounded-xl">842</span>
+</a>
+<a class="text-text-secondary hover:text-on-surface py-1 text-label-sm" href="#">Procurement intake</a>
+<a class="text-text-secondary hover:text-on-surface py-1 text-label-sm" href="#">Disposals &amp; Salvage</a>
+</div>
+</div>
+<!-- IT Resources -->
+<a class="border-l-4 border-transparent text-text-secondary hover:bg-page-bg hover:text-on-surface font-body-md px-space-md py-2.5 flex items-center gap-space-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">devices</span>
+<span class="text-body-md font-body-md">IT Resources</span>
+</a>
+<!-- Checking and reports -->
+<a class="border-l-4 border-transparent text-text-secondary hover:bg-page-bg hover:text-on-surface font-body-md px-space-md py-2.5 flex items-center gap-space-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-body-md font-body-md">Checking and reports</span>
+</a>
+<!-- Admin -->
+<a class="border-l-4 border-transparent text-text-secondary hover:bg-page-bg hover:text-on-surface font-body-md px-space-md py-2.5 flex items-center gap-space-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="text-body-md font-body-md">Admin</span>
+</a>
+</nav>
+</div>
+<!-- Bottom / Footer of Sidebar -->
+<div class="p-3 border-t border-border-subtle flex flex-col gap-2">
+<a class="w-full py-1.5 px-3 bg-surface-white border border-border-subtle hover:bg-page-bg text-on-surface rounded-xl text-center text-body-sm font-label-md flex items-center justify-center gap-1.5 transition-colors" href="#">
+<span class="material-symbols-outlined text-secondary" style="font-size: 16px;">contact_support</span>
+<span>Help &amp; Support</span>
+</a>
+<div class="px-2 py-1.5 bg-page-bg rounded-xl flex items-center gap-2 border border-border-subtle">
+<span class="material-symbols-outlined text-text-secondary" style="font-size: 16px;">info</span>
+<span class="text-label-sm font-label-sm text-text-secondary">Sample Data Active</span>
+</div>
+</div>
+</aside>
+<!-- MAIN CANVAS CONTENT AREA (1440px target layout) -->
+<main class="flex-1 flex flex-col min-w-0 overflow-y-auto custom-scrollbar bg-page-bg">
+<!-- Breadcrumbs & Immediate Action Header -->
+<div class="bg-surface-white border-b border-border-subtle px-8 py-3.5 flex items-center justify-between flex-shrink-0">
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1 px-2.5 py-1 text-body-sm font-label-md text-text-secondary hover:text-on-surface bg-page-bg hover:bg-surface-container-high rounded-xl border border-border-subtle transition-colors">
+<span class="material-symbols-outlined" style="font-size: 16px;">arrow_back</span>
+<span>Back</span>
+</button>
+<div class="h-4 w-px bg-border-subtle"></div>
+<!-- Breadcrumbs hierarchy -->
+<nav class="flex items-center space-x-1.5 text-body-sm font-body-sm text-text-secondary">
+<a class="hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Assets</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-md text-on-surface">All assets (asset register)</span>
+</nav>
+</div>
+<!-- Academic Period Tag -->
+<div class="flex items-center gap-2 text-label-sm text-text-secondary">
+<span>A.Y. 2024–2025</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-secondary font-semibold">First Semester</span>
+</div>
+</div>
+<!-- PAGE TITLE BAR & PRIMARY ACTIONS -->
+<div class="px-8 pt-6 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<div class="flex items-baseline gap-2.5">
+<h1 class="text-headline-xl font-headline-xl text-on-surface tracking-tight">All assets</h1>
+<span class="text-body-sm font-body-sm text-text-secondary font-mono tracking-tight">Asset register • Talisay Central Depot</span>
+</div>
+<p class="text-body-sm font-body-sm text-text-secondary mt-0.5">Comprehensive real-time ledger of institutional property, equipment, and classroom computing machinery.</p>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<button class="flex items-center gap-1.5 px-3 py-2 bg-surface-white border border-border-subtle hover:bg-page-bg text-on-surface rounded-xl text-body-sm font-label-md shadow-none transition-colors">
+<span class="material-symbols-outlined" style="font-size: 16px;">file_download</span>
+<span>Export CSV</span>
+</button>
+<!-- University Green #1E9B3C button -->
+<button class="flex items-center gap-1.5 px-4 py-2 bg-[#1E9B3C] hover:bg-[#168031] text-white rounded-xl text-body-sm font-label-md shadow-none transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+<span>+ Add asset</span>
+</button>
+</div>
+</div>
+<!-- FILTER & SEARCH CONTROL TOOLBAR -->
+<div class="px-8 mb-4">
+<div class="bg-surface-white border border-border-subtle rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 shadow-none">
+<!-- Search box with magnifying glass -->
+<div class="relative flex-1 min-w-[280px]">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-text-secondary">
+<span class="material-symbols-outlined">search</span>
+</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-white border border-border-subtle rounded-xl text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary-container" placeholder="Search by asset no., item name, serial, or custodian..." type="text" value="CHMSU-IT-2023-0842"/>
+</div>
+<!-- Filter Dropdown Sets -->
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Category Filter -->
+<div class="flex items-center gap-1.5 text-body-sm">
+<span class="text-text-secondary text-label-sm font-label-sm">Category:</span>
+<select class="py-1 px-2.5 bg-surface-white border border-border-subtle rounded-xl text-body-sm text-on-surface focus:outline-none focus:border-primary-container">
+<option selected="">All</option>
+<option>IT Equipment</option>
+<option>Furniture</option>
+<option>Lab Equipment</option>
+</select>
+</div>
+<!-- Campus Filter -->
+<div class="flex items-center gap-1.5 text-body-sm">
+<span class="text-text-secondary text-label-sm font-label-sm">Campus:</span>
+<select class="py-1 px-2.5 bg-surface-white border border-border-subtle rounded-xl text-body-sm text-on-surface focus:outline-none focus:border-primary-container">
+<option selected="">Talisay</option>
+<option>Alijis</option>
+<option>Binalbagan</option>
+<option>Fortune Towne</option>
+</select>
+</div>
+<!-- Status Filter -->
+<div class="flex items-center gap-1.5 text-body-sm">
+<span class="text-text-secondary text-label-sm font-label-sm">Status:</span>
+<select class="py-1 px-2.5 bg-surface-white border border-border-subtle rounded-xl text-body-sm text-on-surface focus:outline-none focus:border-primary-container">
+<option>All Statuses</option>
+<option selected="">In use</option>
+<option>Under repair</option>
+<option>Reserved</option>
+<option>Disposed</option>
+</select>
+</div>
+<!-- Reset Filters -->
+<button class="px-2 py-1 text-text-secondary hover:text-primary text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 14px;">filter_alt_off</span>
+<span>Reset</span>
+</button>
+</div>
+</div>
+</div>
+<!-- MAIN DATA CANVAS & ASSET RECORD DRAWER (SPLIT VIEW) -->
+<div class="px-8 pb-8 flex-1 flex gap-6 min-h-0">
+<!-- LEFT PANE: ASSET RECORDS TABLE (Screen 6) -->
+<div class="flex-1 bg-surface-white border border-border-subtle rounded-xl overflow-hidden flex flex-col shadow-none">
+<div class="px-4 py-2.5 border-b border-border-subtle flex items-center justify-between bg-page-bg/50">
+<div class="text-label-md font-label-md text-text-secondary">
+              Showing 1-7 of 842 records • <span class="text-on-surface font-semibold">1 active selection</span>
+</div>
+<div class="flex items-center gap-2 text-label-sm text-text-secondary">
+<span>Sort by:</span>
+<span class="font-semibold text-on-surface">Asset No. (Asc)</span>
+</div>
+</div>
+<div class="flex-1 overflow-x-auto overflow-y-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-page-bg border-b border-border-subtle">
+<th class="py-2.5 px-4 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Asset no.</th>
+<th class="py-2.5 px-4 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Item name</th>
+<th class="py-2.5 px-4 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Category</th>
+<th class="py-2.5 px-4 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Campus &amp; Room</th>
+<th class="py-2.5 px-4 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Status</th>
+<th class="py-2.5 px-4 text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Custodian</th>
+<th class="py-2.5 px-4 text-[11px] font-semibold text-text-secondary uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle text-body-sm font-body-sm">
+<!-- ROW 1: DELL LATITUDE (SELECTED & EXPANDED INTO SCREEN 7 DRAWER) -->
+<tr class="bg-surface-container-low/60 border-l-4 border-l-primary-container cursor-pointer transition-colors">
+<td class="py-2.5 px-4 font-mono text-[12px] font-semibold text-primary">
+                    CHMSU-IT-2023-0842
+                  </td>
+<td class="py-2.5 px-4">
+<div class="font-label-md text-on-surface">Dell Latitude 5430 Laptop</div>
+<div class="text-[11px] text-text-secondary">SN: 7G8X8M3 • Core i7-1265U</div>
+</td>
+<td class="py-2.5 px-4 text-text-secondary">IT Equipment</td>
+<td class="py-2.5 px-4">
+<span class="text-on-surface">Talisay</span>
+<span class="text-text-secondary text-body-sm block">Engineering Bldg Rm 302</span>
+</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-xl text-label-sm font-bold bg-[#E8F5E9] text-[#1E9B3C]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1E9B3C] mr-1.5"></span>
+                      In use
+                    </span>
+</td>
+<td class="py-2.5 px-4 font-label-md text-on-surface">Engr. Danielle Santos</td>
+<td class="py-2.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button aria-label="View record" class="p-1 text-primary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+<button aria-label="More actions" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 2: EPSON PROJECTOR -->
+<tr class="hover:bg-page-bg transition-colors">
+<td class="py-2.5 px-4 font-mono text-[12px] text-text-secondary">
+                    CHMSU-IT-2022-0419
+                  </td>
+<td class="py-2.5 px-4">
+<div class="font-label-md text-on-surface">Epson EB-X51 Projector</div>
+<div class="text-[11px] text-text-secondary">SN: X889210B • 3800 Lumens</div>
+</td>
+<td class="py-2.5 px-4 text-text-secondary">IT Equipment</td>
+<td class="py-2.5 px-4">
+<span class="text-on-surface">Talisay</span>
+<span class="text-text-secondary text-body-sm block">IT Center Rm 204</span>
+</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-xl text-label-sm font-bold bg-[#FEF3C7] text-[#B7791F]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#B7791F] mr-1.5"></span>
+                      Under repair
+                    </span>
+</td>
+<td class="py-2.5 px-4 font-label-md text-on-surface">Prof. Maria Reyes</td>
+<td class="py-2.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button aria-label="View record" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+<button aria-label="More actions" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 3: HP PRODESK -->
+<tr class="hover:bg-page-bg transition-colors">
+<td class="py-2.5 px-4 font-mono text-[12px] text-text-secondary">
+                    CHMSU-IT-2023-0901
+                  </td>
+<td class="py-2.5 px-4">
+<div class="font-label-md text-on-surface">HP ProDesk 400 G7 Desktop</div>
+<div class="text-[11px] text-text-secondary">SN: HP991204 • Core i5-10500</div>
+</td>
+<td class="py-2.5 px-4 text-text-secondary">IT Equipment</td>
+<td class="py-2.5 px-4">
+<span class="text-on-surface">Alijis</span>
+<span class="text-text-secondary text-body-sm block">Computer Lab 102</span>
+</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-xl text-label-sm font-bold bg-[#E8F5E9] text-[#1E9B3C]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1E9B3C] mr-1.5"></span>
+                      In use
+                    </span>
+</td>
+<td class="py-2.5 px-4 font-label-md text-on-surface">Dr. Arvin Gomez</td>
+<td class="py-2.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button aria-label="View record" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+<button aria-label="More actions" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 4: CISCO CATALYST -->
+<tr class="hover:bg-page-bg transition-colors">
+<td class="py-2.5 px-4 font-mono text-[12px] text-text-secondary">
+                    CHMSU-NW-2021-0112
+                  </td>
+<td class="py-2.5 px-4">
+<div class="font-label-md text-on-surface">Cisco Catalyst 2960-X Switch</div>
+<div class="text-[11px] text-text-secondary">SN: FOC18290 • 48-Port PoE+</div>
+</td>
+<td class="py-2.5 px-4 text-text-secondary">IT Equipment</td>
+<td class="py-2.5 px-4">
+<span class="text-on-surface">Talisay</span>
+<span class="text-text-secondary text-body-sm block">Server Room A</span>
+</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-xl text-label-sm font-bold bg-[#E8F5E9] text-[#1E9B3C]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1E9B3C] mr-1.5"></span>
+                      In use
+                    </span>
+</td>
+<td class="py-2.5 px-4 font-label-md text-on-surface">Engr. Danielle Santos</td>
+<td class="py-2.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button aria-label="View record" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+<button aria-label="More actions" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 5: STEEL EXECUTIVE DESK -->
+<tr class="hover:bg-page-bg transition-colors">
+<td class="py-2.5 px-4 font-mono text-[12px] text-text-secondary">
+                    CHMSU-FN-2020-0087
+                  </td>
+<td class="py-2.5 px-4">
+<div class="font-label-md text-on-surface">Executive Double Pedestal Desk</div>
+<div class="text-[11px] text-text-secondary">Steel Frame • Grey Finish</div>
+</td>
+<td class="py-2.5 px-4 text-text-secondary">Furniture</td>
+<td class="py-2.5 px-4">
+<span class="text-on-surface">Fortune Towne</span>
+<span class="text-text-secondary text-body-sm block">Dean's Office Rm 101</span>
+</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-xl text-label-sm font-bold bg-[#E8F5E9] text-[#1E9B3C]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1E9B3C] mr-1.5"></span>
+                      In use
+                    </span>
+</td>
+<td class="py-2.5 px-4 font-label-md text-on-surface">Dean Teresa Magbanua</td>
+<td class="py-2.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button aria-label="View record" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+<button aria-label="More actions" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 6: MICROSCOPE -->
+<tr class="hover:bg-page-bg transition-colors">
+<td class="py-2.5 px-4 font-mono text-[12px] text-text-secondary">
+                    CHMSU-LB-2022-0304
+                  </td>
+<td class="py-2.5 px-4">
+<div class="font-label-md text-on-surface">Olympus Binocular Microscope CX23</div>
+<div class="text-[11px] text-text-secondary">SN: 4M8821 • LED Illumination</div>
+</td>
+<td class="py-2.5 px-4 text-text-secondary">Lab Equipment</td>
+<td class="py-2.5 px-4">
+<span class="text-on-surface">Binalbagan</span>
+<span class="text-text-secondary text-body-sm block">Bio Science Lab 2</span>
+</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-xl text-label-sm font-bold bg-surface-container text-text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-text-secondary mr-1.5"></span>
+                      Reserved
+                    </span>
+</td>
+<td class="py-2.5 px-4 font-label-md text-on-surface">Prof. Carlos Tan</td>
+<td class="py-2.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button aria-label="View record" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+<button aria-label="More actions" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 7: APC SMART-UPS -->
+<tr class="hover:bg-page-bg transition-colors">
+<td class="py-2.5 px-4 font-mono text-[12px] text-text-secondary">
+                    CHMSU-IT-2019-0155
+                  </td>
+<td class="py-2.5 px-4">
+<div class="font-label-md text-on-surface">APC Smart-UPS 3000VA LCD</div>
+<div class="text-[11px] text-text-secondary">SN: AS190209 • Battery Failure</div>
+</td>
+<td class="py-2.5 px-4 text-text-secondary">IT Equipment</td>
+<td class="py-2.5 px-4">
+<span class="text-on-surface">Talisay</span>
+<span class="text-text-secondary text-body-sm block">Storage Bodega 4</span>
+</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-xl text-label-sm font-bold bg-[#FEE2E2] text-[#B3261E]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#B3261E] mr-1.5"></span>
+                      Disposed
+                    </span>
+</td>
+<td class="py-2.5 px-4 font-label-md text-on-surface">Unassigned</td>
+<td class="py-2.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button aria-label="View record" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+<button aria-label="More actions" class="p-1 text-text-secondary hover:bg-page-bg rounded-xl">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination Footer -->
+<div class="px-4 py-2 border-t border-border-subtle flex items-center justify-between text-body-sm text-text-secondary bg-surface-white">
+<div>Page 1 of 121</div>
+<div class="flex items-center gap-1">
+<button class="px-2 py-1 border border-border-subtle rounded-xl text-text-secondary hover:bg-page-bg disabled:opacity-40" disabled="">
+                Previous
+              </button>
+<button class="px-2.5 py-1 bg-primary text-white font-label-md rounded-xl">1</button>
+<button class="px-2.5 py-1 border border-border-subtle hover:bg-page-bg rounded-xl text-on-surface font-label-md">2</button>
+<button class="px-2.5 py-1 border border-border-subtle hover:bg-page-bg rounded-xl text-on-surface font-label-md">3</button>
+<span class="px-1 text-text-secondary">…</span>
+<button class="px-2.5 py-1 border border-border-subtle hover:bg-page-bg rounded-xl text-on-surface font-label-md">121</button>
+<button class="px-2 py-1 border border-border-subtle rounded-xl text-on-surface hover:bg-page-bg">
+                Next
+              </button>
+</div>
+</div>
+</div>
+<!-- RIGHT PANE: HIGH-FIDELITY ASSET RECORD SIDE-PANEL / DRAWER (Screen 7) -->
+<div class="w-[490px] flex-shrink-0 bg-surface-white border border-border-subtle rounded-xl flex flex-col shadow-[0_2px_4px_rgba(31,37,48,0.08)] overflow-hidden">
+<!-- Asset Record Header (Header bar with actions & close) -->
+<div class="p-4 border-b border-border-subtle bg-surface-white">
+<div class="flex items-start justify-between gap-3 mb-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 font-mono text-[11px] font-semibold bg-page-bg border border-border-subtle rounded-xl text-text-secondary">
+                  CHMSU-IT-2023-0842
+                </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-xl text-label-sm font-bold bg-[#E8F5E9] text-[#1E9B3C]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1E9B3C] mr-1.5"></span>
+                  In use
+                </span>
+</div>
+<!-- Top Action Buttons (Report problem & close) -->
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1 border border-status-warning text-status-warning hover:bg-[#FEF3C7]/40 rounded-xl text-label-sm font-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 14px;">report_problem</span>
+<span>Report a problem</span>
+</button>
+<button class="p-1 text-text-secondary hover:text-on-surface hover:bg-page-bg rounded-xl transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">Dell Latitude 5430 Core i7</h2>
+<p class="text-body-sm font-body-sm text-text-secondary mt-0.5">Assigned to Engineering Faculty Office • High-spec Laptop</p>
+</div>
+<!-- TABBED NAVIGATION -->
+<div class="border-b border-border-subtle bg-page-bg/40 px-4 flex items-center gap-4 text-body-sm">
+<button class="py-2.5 text-primary font-label-md border-b-2 border-primary -mb-px flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 16px;">info</span>
+<span>General</span>
+</button>
+<button class="py-2.5 text-text-secondary hover:text-on-surface font-body-md border-b-2 border-transparent -mb-px flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 16px;">memory</span>
+<span>IT details</span>
+</button>
+<button class="py-2.5 text-text-secondary hover:text-on-surface font-body-md border-b-2 border-transparent -mb-px flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 16px;">build</span>
+<span>Repairs history</span>
+<span class="text-[10px] bg-border-subtle text-text-secondary px-1.5 rounded-xl font-bold">2</span>
+</button>
+<button class="py-2.5 text-text-secondary hover:text-on-surface font-body-md border-b-2 border-transparent -mb-px flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 16px;">history</span>
+<span>Life of the asset</span>
+</button>
+</div>
+<!-- TAB CONTENT CANVAS (Displaying Rich Details Across Defined Tabs) -->
+<div class="p-4 flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-5">
+<!-- SECTION 1: GENERAL METADATA (Tab 1 content) -->
+<div class="bg-surface-white border border-border-subtle rounded-xl p-3.5">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-border-subtle">
+<span class="text-label-md font-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary" style="font-size: 16px;">folder_shared</span>
+                  General Information
+                </span>
+<span class="text-label-sm text-text-secondary font-mono">ID: 0842-TAL</span>
+</div>
+<div class="grid grid-cols-2 gap-y-3 gap-x-4 text-body-sm">
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary block">Category</span>
+<span class="font-semibold text-on-surface">IT Equipment</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary block">Acquisition Value</span>
+<span class="font-semibold text-on-surface font-mono">PHP 62,500.00</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary block">Campus &amp; Location</span>
+<span class="font-semibold text-on-surface">Talisay Campus</span>
+<span class="text-text-secondary text-[11px] block">Engineering Bldg Rm 302</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary block">Years in Use</span>
+<span class="font-semibold text-on-surface">2.4 years</span>
+<span class="text-text-secondary text-[11px] block">Expected life: 5.0 yrs</span>
+</div>
+<div class="col-span-2 pt-1 border-t border-border-subtle/60 flex items-center justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary block">Assigned Custodian</span>
+<span class="font-semibold text-on-surface">Engr. Danielle Santos</span>
+<span class="text-[11px] text-text-secondary block">Department of Civil Engineering</span>
+</div>
+<span class="material-symbols-outlined text-primary-container p-1.5 bg-surface-container rounded-xl">badge</span>
+</div>
+</div>
+</div>
+<!-- SECTION 2: IT DETAILS (Tab 2 content) -->
+<div class="bg-surface-white border border-border-subtle rounded-xl p-3.5">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-border-subtle">
+<span class="text-label-md font-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary" style="font-size: 16px;">developer_board</span>
+                  IT Specifications &amp; Network
+                </span>
+<span class="text-[11px] bg-page-bg border border-border-subtle text-text-secondary px-2 py-0.5 rounded-xl font-mono">Verified Active</span>
+</div>
+<div class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-body-sm">
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary block">Processor</span>
+<span class="font-semibold text-on-surface">Intel Core i7-1265U</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary block">Installed RAM</span>
+<span class="font-semibold text-on-surface">16GB DDR4 3200MHz</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary block">Operating System</span>
+<span class="font-semibold text-on-surface">Windows 11 Pro (64-bit)</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-text-secondary block">Connected Network</span>
+<span class="font-semibold text-on-surface">CHMSU-WIFI-FACULTY</span>
+</div>
+<div class="col-span-2">
+<span class="text-label-sm font-label-sm text-text-secondary block">MAC Address</span>
+<span class="font-mono text-on-surface text-[12px] bg-page-bg px-2 py-0.5 rounded-xl border border-border-subtle inline-block">00:1A:2B:3C:4D:5E</span>
+</div>
+<div class="col-span-2">
+<span class="text-label-sm font-label-sm text-text-secondary block mb-1">Licensed Installed Software</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-label-sm font-semibold bg-surface-container text-primary px-2 py-0.5 rounded-xl border border-border-subtle">Microsoft 365 Enterprise</span>
+<span class="text-label-sm font-semibold bg-surface-container text-primary px-2 py-0.5 rounded-xl border border-border-subtle">AutoCAD 2024 Academic</span>
+<span class="text-label-sm font-semibold bg-page-bg text-text-secondary px-2 py-0.5 rounded-xl border border-border-subtle">Cisco AnyConnect VPN</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 3: REPAIRS HISTORY (Tab 3 content - 2 records) -->
+<div class="bg-surface-white border border-border-subtle rounded-xl p-3.5">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-border-subtle">
+<span class="text-label-md font-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-status-warning" style="font-size: 16px;">handyman</span>
+                  Repairs History (2 Records)
+                </span>
+<button class="text-label-sm text-primary font-semibold hover:underline">+ Log Repair</button>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Record 1 -->
+<div class="p-2.5 bg-page-bg/70 rounded-xl border border-border-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface font-semibold text-body-sm">Battery Replacement</span>
+<span class="text-label-sm text-text-secondary font-mono">Jan 14, 2024</span>
+</div>
+<p class="text-[12px] text-text-secondary">Depleted 54Wh battery swapped with OEM Dell 4-cell replacement under university service maintenance contract.</p>
+<div class="flex items-center gap-2 text-[11px] text-text-secondary pt-0.5">
+<span>Vendor: Dell PH Certified</span>
+<span>•</span>
+<span class="text-secondary font-semibold">Warranty Approved</span>
+</div>
+</div>
+<!-- Record 2 -->
+<div class="p-2.5 bg-page-bg/70 rounded-xl border border-border-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface font-semibold text-body-sm">Thermal Paste &amp; Heatsink Clean</span>
+<span class="text-label-sm text-text-secondary font-mono">Jul 22, 2023</span>
+</div>
+<p class="text-[12px] text-text-secondary">Preventative maintenance for fan throttling. Replaced compound with Arctic MX-4 paste by MIS Helpdesk.</p>
+<div class="flex items-center gap-2 text-[11px] text-text-secondary pt-0.5">
+<span>Tech: MIS R. Villar</span>
+<span>•</span>
+<span class="text-text-secondary font-semibold">Routine Care</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 4: LIFE OF THE ASSET (Tab 4 content - Linear Lifecycle Timeline) -->
+<div class="bg-surface-white border border-border-subtle rounded-xl p-3.5">
+<div class="flex items-center justify-between pb-2 mb-3 border-b border-border-subtle">
+<span class="text-label-md font-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary" style="font-size: 16px;">timeline</span>
+                  Life of the Asset
+                </span>
+<span class="text-label-sm text-text-secondary">Full Lifecycle Log</span>
+</div>
+<!-- Timeline component -->
+<div class="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-border-subtle">
+<!-- Step 1 -->
+<div class="relative flex flex-col">
+<span class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-secondary border-2 border-white ring-1 ring-border-subtle"></span>
+<div class="flex items-center justify-between text-body-sm">
+<span class="font-semibold text-on-surface">Requested</span>
+<span class="text-label-sm text-text-secondary font-mono">May 10, 2022</span>
+</div>
+<span class="text-[11px] text-text-secondary">PR #2022-04-188 by College of Engineering</span>
+</div>
+<!-- Step 2 -->
+<div class="relative flex flex-col">
+<span class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-secondary border-2 border-white ring-1 ring-border-subtle"></span>
+<div class="flex items-center justify-between text-body-sm">
+<span class="font-semibold text-on-surface">Approved</span>
+<span class="text-label-sm text-text-secondary font-mono">May 18, 2022</span>
+</div>
+<span class="text-[11px] text-text-secondary">Signed by VP of Administration &amp; BAC Chair</span>
+</div>
+<!-- Step 3 -->
+<div class="relative flex flex-col">
+<span class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-secondary border-2 border-white ring-1 ring-border-subtle"></span>
+<div class="flex items-center justify-between text-body-sm">
+<span class="font-semibold text-on-surface">Received</span>
+<span class="text-label-sm text-text-secondary font-mono">June 2, 2022</span>
+</div>
+<span class="text-[11px] text-text-secondary">Inspected by Property &amp; Supply Office (Passed QA)</span>
+</div>
+<!-- Step 4 -->
+<div class="relative flex flex-col">
+<span class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-primary-container border-2 border-white ring-1 ring-primary-container"></span>
+<div class="flex items-center justify-between text-body-sm">
+<span class="font-bold text-primary">In Service</span>
+<span class="text-label-sm text-primary font-mono font-semibold">June 10, 2022 – Present</span>
+</div>
+<span class="text-[11px] text-text-secondary">Assigned PAR issued to Engr. Danielle Santos</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ASSET RECORD BOTTOM ACTION BAR -->
+<div class="p-3 bg-page-bg border-t border-border-subtle flex items-center justify-between gap-2 flex-shrink-0">
+<!-- Subtle gray retire button -->
+<button class="px-3 py-1.5 bg-surface-white border border-border-subtle hover:bg-surface-container-high text-text-secondary hover:text-on-surface rounded-xl text-body-sm font-label-md flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 16px;">archive</span>
+<span>Retire this item</span>
+</button>
+<!-- Supporting print & update actions -->
+<div class="flex items-center gap-2">
+<button aria-label="Print Asset QR / Barcode Tag" class="p-1.5 bg-surface-white border border-border-subtle hover:bg-surface-container text-on-surface rounded-xl text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">qr_code_2</span>
+<span class="text-label-sm pr-1">Print Tag</span>
+</button>
+<button class="px-3.5 py-1.5 bg-primary-container hover:bg-[#162E8C] text-white rounded-xl text-body-sm font-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 16px;">edit</span>
+<span>Edit Record</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
